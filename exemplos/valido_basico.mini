@@ -1,0 +1,6 @@
+// Programa pequeno: declaração, expressão com conversão int → float e if
+int x = 10;
+float y = x * 2.5;
+if (y > 20.0) {
+    print("grande");
+}

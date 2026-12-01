@@ -1,0 +1,51 @@
+
+CÓDIGO-FONTE — valido_basico.mini
+═════════════════════════════════
+    1 │ // Programa pequeno: declaração, expressão com conversão int → float e if
+    2 │ int x = 10;
+    3 │ float y = x * 2.5;
+    4 │ if (y > 20.0) {
+    5 │     print("grande");
+    6 │ }
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  25 token(s) reconhecido(s); 0 erro(s) léxico(s).
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  Programa reconhecido. Árvore sintática (14 nós):
+
+  Programa  [1:1]
+  ├── Declaracao int x  [2:5]
+  │   └── Literal 10 : int  [2:9]
+  ├── Declaracao float y  [3:7]
+  │   └── BinOp * : float  [3:13]
+  │       ├── Var x : int  [3:11]
+  │       └── Literal 2.5 : float  [3:15]
+  └── Se  [4:1]
+      ├── BinOp > : bool  [4:7]
+      │   ├── Var y : float  [4:5]
+      │   └── Literal 20.0 : float  [4:9]
+      └── Bloco  [4:15]
+          └── Escreva  [5:5]
+              └── Literal "grande" : string  [5:11]
+
+  Árvore exportada para imagens/arvore_valido_basico.dot (use: dot -Tpng imagens/arvore_valido_basico.dot -o arvore.png)
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Tabela de símbolos:
+  ┌──────┬───────┬────────┬───────┬──────────────┬──────────────┬──────┬─────────────┐
+  │ Nome │ Tipo  │ Escopo │ Nível │ Declarada em │ Inicializada │ Usos │ Atribuições │
+  ├──────┼───────┼────────┼───────┼──────────────┼──────────────┼──────┼─────────────┤
+  │ x    │ int   │ global │ 0     │ 2:5          │ sim          │ 1    │ 1           │
+  │ y    │ float │ global │ 0     │ 3:7          │ sim          │ 1    │ 1           │
+  └──────┴───────┴────────┴───────┴──────────────┴──────────────┴──────┴─────────────┘
+  Nenhum erro semântico.
+
+RESULTADO
+═════════
+  Erros léxicos: 0 │ sintáticos: 0 │ semânticos: 0 │ avisos: 0
+  ✓ PROGRAMA ACEITO
+

@@ -1,0 +1,33 @@
+digraph AST {
+  graph [fontname="Helvetica", labelloc=t, fontsize=16, nodesep=0.25, ranksep=0.35];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#555555"];
+  edge [color="#777777", arrowsize=0.6];
+  label="valido_basico.mini";
+  n0 [label="Programa\n[1:1]", fillcolor="#e8e8e8"];
+  n1 [label="Declaracao int x\n[2:5]", fillcolor="#d6e6ff"];
+  n2 [label="Literal 10 : int\n[2:9]", fillcolor="#fff6c9"];
+  n1 -> n2;
+  n0 -> n1;
+  n3 [label="Declaracao float y\n[3:7]", fillcolor="#d6e6ff"];
+  n4 [label="BinOp * : float\n[3:13]", fillcolor="#e3f4dc"];
+  n5 [label="Var x : int\n[3:11]", fillcolor="#fff6c9"];
+  n4 -> n5;
+  n6 [label="Literal 2.5 : float\n[3:15]", fillcolor="#fff6c9"];
+  n4 -> n6;
+  n3 -> n4;
+  n0 -> n3;
+  n7 [label="Se\n[4:1]", fillcolor="#ffe2c4"];
+  n8 [label="BinOp > : bool\n[4:7]", fillcolor="#e3f4dc"];
+  n9 [label="Var y : float\n[4:5]", fillcolor="#fff6c9"];
+  n8 -> n9;
+  n10 [label="Literal 20.0 : float\n[4:9]", fillcolor="#fff6c9"];
+  n8 -> n10;
+  n7 -> n8;
+  n11 [label="Bloco\n[4:15]", fillcolor="#e8e8e8"];
+  n12 [label="Escreva\n[5:5]", fillcolor="#d6e6ff"];
+  n13 [label="Literal \"grande\" : string\n[5:11]", fillcolor="#fff6c9"];
+  n12 -> n13;
+  n11 -> n12;
+  n7 -> n11;
+  n0 -> n7;
+}

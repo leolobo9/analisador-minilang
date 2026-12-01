@@ -1,0 +1,32 @@
+// MiniLang — soma dos quadrados, maior valor e contagem de pares
+int n = 5;
+int soma = 0;
+float media;
+int maior = 0;
+int pares = 0;
+bool achou = false;
+string msg = "resultado: ";
+
+for (int i = 1; i <= n; i = i + 1) {
+    int quadrado = i * i;
+    soma = soma + quadrado;
+    if (quadrado > maior) {
+        maior = quadrado;
+    }
+    if (i % 2 == 0) {
+        pares = pares + 1;
+    } else if (i == 3) {
+        achou = true;
+    } else {
+        print("impar");
+    }
+}
+
+media = soma / n;          // int atribuído a float: permitido
+while (media > 10.0 && !achou) {
+    media = media - 1.5;
+}
+print(msg + "ok");
+print(media);
+print(maior);
+print(pares);

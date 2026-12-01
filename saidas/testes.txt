@@ -1,0 +1,54 @@
+test_arquivos_de_exemplo (__main__.TestExemplos.test_arquivos_de_exemplo) ... /home/claude/analisador_minilang/testes.py:202: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/analisador_minilang/exemplos/erro_lexico.mini' mode='r' encoding='utf-8'>
+  r = analisar_codigo(open(arq, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/analisador_minilang/testes.py:202: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/analisador_minilang/exemplos/erro_semantico.mini' mode='r' encoding='utf-8'>
+  r = analisar_codigo(open(arq, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/analisador_minilang/testes.py:202: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/analisador_minilang/exemplos/erro_sintatico.mini' mode='r' encoding='utf-8'>
+  r = analisar_codigo(open(arq, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/analisador_minilang/testes.py:202: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/analisador_minilang/exemplos/valido_basico.mini' mode='r' encoding='utf-8'>
+  r = analisar_codigo(open(arq, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/analisador_minilang/testes.py:202: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/analisador_minilang/exemplos/valido_completo.mini' mode='r' encoding='utf-8'>
+  r = analisar_codigo(open(arq, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/analisador_minilang/testes.py:202: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/analisador_minilang/exemplos/valido_escopos.mini' mode='r' encoding='utf-8'>
+  r = analisar_codigo(open(arq, encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_comentarios_contam_linhas (__main__.TestLexico.test_comentarios_contam_linhas) ... ok
+test_erros_lexicos (__main__.TestLexico.test_erros_lexicos) ... ok
+test_maior_casamento_e_reservadas (__main__.TestLexico.test_maior_casamento_e_reservadas) ... ok
+test_tokens_e_posicoes (__main__.TestLexico.test_tokens_e_posicoes) ... ok
+test_varios_erros_lexicos_numa_execucao (__main__.TestLexico.test_varios_erros_lexicos_numa_execucao) ... ok
+test_avisos (__main__.TestSemantico.test_avisos) ... ok
+test_condicoes (__main__.TestSemantico.test_condicoes) ... ok
+test_escopo (__main__.TestSemantico.test_escopo) ... ok
+test_nao_declarada (__main__.TestSemantico.test_nao_declarada) ... ok
+test_operadores (__main__.TestSemantico.test_operadores) ... ok
+test_programa_valido (__main__.TestSemantico.test_programa_valido) ... ok
+test_redeclaracao (__main__.TestSemantico.test_redeclaracao) ... ok
+test_sem_cascata (__main__.TestSemantico.test_sem_cascata) ... ok
+test_shadowing (__main__.TestSemantico.test_shadowing) ... ok
+test_tabela_de_simbolos (__main__.TestSemantico.test_tabela_de_simbolos) ... ok
+test_tipos_em_declaracao_e_atribuicao (__main__.TestSemantico.test_tipos_em_declaracao_e_atribuicao) ... ok
+test_erros_sintaticos (__main__.TestSintatico.test_erros_sintaticos) ... ok
+test_estruturas (__main__.TestSintatico.test_estruturas) ... ok
+test_for_com_partes_vazias (__main__.TestSintatico.test_for_com_partes_vazias) ... ok
+test_gramatica_sem_conflitos (__main__.TestSintatico.test_gramatica_sem_conflitos) ... ok
+test_logicos_precedencia (__main__.TestSintatico.test_logicos_precedencia) ... ok
+test_precedencia_e_associatividade (__main__.TestSintatico.test_precedencia_e_associatividade) ... ok
+test_recuperacao_reporta_varios_erros (__main__.TestSintatico.test_recuperacao_reporta_varios_erros) ... ok
+test_tabelas_lalr (__main__.TestSintatico.test_tabelas_lalr) ... /home/claude/analisador_minilang/sintatico.py:334: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpige3u7ur/parser.out' mode='w' encoding='utf-8'>
+  yacc.yacc(debug=True, write_tables=False, outputdir=pasta,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/analisador_minilang/testes.py:119: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpige3u7ur/parser.out' mode='r' encoding='utf-8'>
+  conteudo = open(caminho, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.018s
+
+OK

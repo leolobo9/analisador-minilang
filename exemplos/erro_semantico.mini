@@ -1,0 +1,16 @@
+// Erros semânticos: não declarada, redeclaração, tipos e escopo
+int contador = 0;
+float preco = 9.90;
+string nome = "Leo";
+bool ativo = true;
+
+int contador = 5;            // S2: redeclaração no mesmo escopo
+total = contador + 1;        // S1: 'total' não foi declarada
+int parcelas = preco;        // S3: float não cabe em int
+nome = nome + 10;            // S4: string + int
+if (contador) {              // S5: condição não é bool
+    int interno = 1;
+}
+print(interno);              // S1: 'interno' só existe dentro do if
+ativo = !contador;           // S4: '!' aplicado a int
+while (preco > "10") { }     // S4: comparação entre float e string

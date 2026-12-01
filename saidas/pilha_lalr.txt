@@ -1,0 +1,68 @@
+
+CÓDIGO-FONTE — (linha de comando)
+═════════════════════════════════
+    1 │ int x = 2 * 3;
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  7 token(s) reconhecido(s); 0 erro(s) léxico(s).
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  Passos do autômato com pilha (LALR):
+  ┌───────┬─────────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────┐
+  │ Passo │ Pilha de símbolos                                               │ Ação                                               │
+  ├───────┼─────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────┤
+  │ 1     │ . INT                                                           │ reduce vazio -> ε → estado 3                       │
+  │ 2     │ vazio . INT                                                     │ reduce lista_cmds -> vazio → estado 2              │
+  │ 3     │ lista_cmds . INT                                                │ shift (empilha) → estado 20                        │
+  │ 4     │ lista_cmds INT .                                                │ reduce tipo -> INT → estado 13                     │
+  │ 5     │ lista_cmds tipo . ID                                            │ shift (empilha) → estado 28                        │
+  │ 6     │ lista_cmds tipo ID . ATRIB                                      │ shift (empilha) → estado 35                        │
+  │ 7     │ lista_cmds tipo ID ATRIB . NUM_INT                              │ shift (empilha) → estado 47                        │
+  │ 8     │ lista_cmds tipo ID ATRIB NUM_INT . VEZES                        │ reduce primario -> NUM_INT → estado 45             │
+  │ 9     │ lista_cmds tipo ID ATRIB primario . VEZES                       │ reduce unario -> primario → estado 44              │
+  │ 10    │ lista_cmds tipo ID ATRIB unario . VEZES                         │ reduce produto -> unario → estado 42               │
+  │ 11    │ lista_cmds tipo ID ATRIB produto . VEZES                        │ shift (empilha) → estado 72                        │
+  │ 12    │ lista_cmds tipo ID ATRIB produto VEZES . NUM_INT                │ shift (empilha) → estado 47                        │
+  │ 13    │ lista_cmds tipo ID ATRIB produto VEZES NUM_INT . PONTO_VIRGULA  │ reduce primario -> NUM_INT → estado 45             │
+  │ 14    │ lista_cmds tipo ID ATRIB produto VEZES primario . PONTO_VIRGULA │ reduce unario -> primario → estado 92              │
+  │ 15    │ lista_cmds tipo ID ATRIB produto VEZES unario . PONTO_VIRGULA   │ reduce produto -> produto VEZES unario → estado 42 │
+  │ 16    │ lista_cmds tipo ID ATRIB produto . PONTO_VIRGULA                │ reduce soma -> produto → estado 41                 │
+  │ 17    │ lista_cmds tipo ID ATRIB soma . PONTO_VIRGULA                   │ reduce relacional -> soma → estado 40              │
+  │ 18    │ lista_cmds tipo ID ATRIB relacional . PONTO_VIRGULA             │ reduce igualdade -> relacional → estado 39         │
+  │ 19    │ lista_cmds tipo ID ATRIB igualdade . PONTO_VIRGULA              │ reduce expr_e -> igualdade → estado 38             │
+  │ 20    │ lista_cmds tipo ID ATRIB expr_e . PONTO_VIRGULA                 │ reduce expr -> expr_e → estado 61                  │
+  │ 21    │ lista_cmds tipo ID ATRIB expr . PONTO_VIRGULA                   │ reduce declaracao -> tipo ID ATRIB expr → estado 5 │
+  │ 22    │ lista_cmds declaracao . PONTO_VIRGULA                           │ shift (empilha) → estado 24                        │
+  │ 23    │ lista_cmds declaracao PONTO_VIRGULA . $                         │ reduce cmd -> declaracao PONTO_VIRGULA → estado 4  │
+  │ 24    │ lista_cmds cmd . $                                              │ reduce lista_cmds -> lista_cmds cmd → estado 2     │
+  │ 25    │ lista_cmds . $                                                  │ reduce programa -> lista_cmds → estado 1           │
+  │ 26    │ programa . $                                                    │ aceita                                             │
+  └───────┴─────────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────┘
+  Programa reconhecido. Árvore sintática (5 nós):
+
+  Programa  [1:1]
+  └── Declaracao int x  [1:5]
+      └── BinOp * : int  [1:11]
+          ├── Literal 2 : int  [1:9]
+          └── Literal 3 : int  [1:13]
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Tabela de símbolos:
+  ┌──────┬──────┬────────┬───────┬──────────────┬──────────────┬──────┬─────────────┐
+  │ Nome │ Tipo │ Escopo │ Nível │ Declarada em │ Inicializada │ Usos │ Atribuições │
+  ├──────┼──────┼────────┼───────┼──────────────┼──────────────┼──────┼─────────────┤
+  │ x    │ int  │ global │ 0     │ 1:5          │ sim          │ 0    │ 1           │
+  └──────┴──────┴────────┴───────┴──────────────┴──────────────┴──────┴─────────────┘
+
+  [aviso] linha 1, coluna 5: [A2] variável 'x' declarada e nunca usada
+     1 │ int x = 2 * 3;
+             ~
+
+RESULTADO
+═════════
+  Erros léxicos: 0 │ sintáticos: 0 │ semânticos: 0 │ avisos: 1
+  ✓ PROGRAMA ACEITO (com avisos)
+

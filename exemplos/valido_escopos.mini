@@ -1,0 +1,19 @@
+// Escopos aninhados e ocultação de nomes (shadowing)
+int x = 1;
+float total = 0.0;
+{
+    int y = x + 1;
+    {
+        int x = 10;          // oculta o x global (aviso A3)
+        total = total + x + y;
+    }
+    total = total + x;       // aqui x volta a ser o global
+}
+if (total > 5.0) {
+    string faixa = "alto";
+    print(faixa);
+} else {
+    string faixa = "baixo";  // mesmo nome em outro escopo: permitido
+    print(faixa);
+}
+print(total);

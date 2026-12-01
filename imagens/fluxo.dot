@@ -1,0 +1,19 @@
+digraph fluxo {
+  rankdir=LR; bgcolor="white"; pad=0.3; nodesep=0.4; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=13, color="#555555", fillcolor="#f2f2f2", margin="0.18,0.1"];
+  edge [fontname="Helvetica", fontsize=11, color="#666666", fontcolor="#444444"];
+  fonte [label="Código-fonte\n(.mini)", fillcolor="#ffffff"];
+  lex [label="Léxico\nlexico.py → ply.lex\n(autômato finito)", fillcolor="#d6e6ff"];
+  sin [label="Sintático\nsintatico.py → ply.yacc\n(LALR(1), autômato com pilha)", fillcolor="#ffe2c4"];
+  sem [label="Semântico\nsemantico.py\n(tabela de símbolos, tipos)", fillcolor="#e3f4dc"];
+  out [label="Saída\nárvore · tabela de símbolos\nerros com linha:coluna", fillcolor="#ffffff"];
+  fonte -> lex [label=" caracteres"];
+  lex -> sin [label=" tokens"];
+  sin -> sem [label=" árvore sintática"];
+  sem -> out [label=" árvore anotada"];
+  erros [label="Erros léxicos / sintáticos / semânticos\n(o analisador continua e reporta todos)", shape=note, fillcolor="#fde8e8", color="#bb4444"];
+  lex -> erros [style=dashed, color="#bb4444"];
+  sin -> erros [style=dashed, color="#bb4444"];
+  sem -> erros [style=dashed, color="#bb4444"];
+  {rank=same; sin; erros}
+}

@@ -1,0 +1,119 @@
+
+CÓDIGO-FONTE — erro_semantico.mini
+══════════════════════════════════
+    1 │ // Erros semânticos: não declarada, redeclaração, tipos e escopo
+    2 │ int contador = 0;
+    3 │ float preco = 9.90;
+    4 │ string nome = "Leo";
+    5 │ bool ativo = true;
+    6 │ 
+    7 │ int contador = 5;            // S2: redeclaração no mesmo escopo
+    8 │ total = contador + 1;        // S1: 'total' não foi declarada
+    9 │ int parcelas = preco;        // S3: float não cabe em int
+   10 │ nome = nome + 10;            // S4: string + int
+   11 │ if (contador) {              // S5: condição não é bool
+   12 │     int interno = 1;
+   13 │ }
+   14 │ print(interno);              // S1: 'interno' só existe dentro do if
+   15 │ ativo = !contador;           // S4: '!' aplicado a int
+   16 │ while (preco > "10") { }     // S4: comparação entre float e string
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  71 token(s) reconhecido(s); 0 erro(s) léxico(s).
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  Programa reconhecido. Árvore sintática (36 nós):
+
+  Programa  [1:1]
+  ├── Declaracao int contador  [2:5]
+  │   └── Literal 0 : int  [2:16]
+  ├── Declaracao float preco  [3:7]
+  │   └── Literal 9.9 : float  [3:15]
+  ├── Declaracao string nome  [4:8]
+  │   └── Literal "Leo" : string  [4:15]
+  ├── Declaracao bool ativo  [5:6]
+  │   └── Literal true : bool  [5:14]
+  ├── Declaracao int contador  [7:5]
+  │   └── Literal 5 : int  [7:16]
+  ├── Atribuicao total  [8:1]
+  │   └── BinOp + : int  [8:18]
+  │       ├── Var contador : int  [8:9]
+  │       └── Literal 1 : int  [8:20]
+  ├── Declaracao int parcelas  [9:5]
+  │   └── Var preco : float  [9:16]
+  ├── Atribuicao nome  [10:1]
+  │   └── BinOp + : erro  [10:13]
+  │       ├── Var nome : string  [10:8]
+  │       └── Literal 10 : int  [10:15]
+  ├── Se  [11:1]
+  │   ├── Var contador : int  [11:5]
+  │   └── Bloco  [11:15]
+  │       └── Declaracao int interno  [12:9]
+  │           └── Literal 1 : int  [12:19]
+  ├── Escreva  [14:1]
+  │   └── Var interno : erro  [14:7]
+  ├── Atribuicao ativo  [15:1]
+  │   └── UnOp ! : erro  [15:9]
+  │       └── Var contador : int  [15:10]
+  └── Enquanto  [16:1]
+      ├── BinOp > : erro  [16:14]
+      │   ├── Var preco : float  [16:8]
+      │   └── Literal "10" : string  [16:16]
+      └── Bloco  [16:22]
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Tabela de símbolos:
+  ┌──────────┬────────┬──────────────────┬───────┬──────────────┬──────────────┬──────┬─────────────┐
+  │ Nome     │ Tipo   │ Escopo           │ Nível │ Declarada em │ Inicializada │ Usos │ Atribuições │
+  ├──────────┼────────┼──────────────────┼───────┼──────────────┼──────────────┼──────┼─────────────┤
+  │ contador │ int    │ global           │ 0     │ 2:5          │ sim          │ 3    │ 1           │
+  │ preco    │ float  │ global           │ 0     │ 3:7          │ sim          │ 2    │ 1           │
+  │ nome     │ string │ global           │ 0     │ 4:8          │ sim          │ 1    │ 2           │
+  │ ativo    │ bool   │ global           │ 0     │ 5:6          │ sim          │ 0    │ 2           │
+  │ parcelas │ int    │ global           │ 0     │ 9:5          │ sim          │ 0    │ 1           │
+  │ interno  │ int    │ #1 if (linha 11) │ 1     │ 12:9         │ sim          │ 0    │ 1           │
+  └──────────┴────────┴──────────────────┴───────┴──────────────┴──────────────┴──────┴─────────────┘
+
+  [semântico] linha 7, coluna 5: [S2] variável 'contador' já declarada neste escopo (linha 2, coluna 5)
+     7 │ int contador = 5;            // S2: redeclaração no mesmo escopo
+             ^
+  [semântico] linha 8, coluna 1: [S1] variável 'total' não declarada
+     8 │ total = contador + 1;        // S1: 'total' não foi declarada
+         ^
+  [semântico] linha 9, coluna 5: [S3] não é possível inicializar 'parcelas' (int) com um valor do tipo float
+     9 │ int parcelas = preco;        // S3: float não cabe em int
+             ^
+  [semântico] linha 10, coluna 13: [S4] operador '+' não pode ser aplicado a string e int
+    10 │ nome = nome + 10;            // S4: string + int
+                     ^
+  [semântico] linha 11, coluna 5: [S5] a condição do if deve ser do tipo bool, mas é int
+    11 │ if (contador) {              // S5: condição não é bool
+             ^
+  [semântico] linha 14, coluna 7: [S1] variável 'interno' não declarada
+    14 │ print(interno);              // S1: 'interno' só existe dentro do if
+               ^
+  [semântico] linha 15, coluna 9: [S4] operador '!' espera bool, mas recebeu int
+    15 │ ativo = !contador;           // S4: '!' aplicado a int
+                 ^
+  [semântico] linha 16, coluna 14: [S4] operador '>' não pode ser aplicado a float e string
+    16 │ while (preco > "10") { }     // S4: comparação entre float e string
+                      ^
+
+  [aviso] linha 5, coluna 6: [A2] variável 'ativo' declarada e nunca usada
+     5 │ bool ativo = true;
+              ~
+  [aviso] linha 9, coluna 5: [A2] variável 'parcelas' declarada e nunca usada
+     9 │ int parcelas = preco;        // S3: float não cabe em int
+             ~
+  [aviso] linha 12, coluna 9: [A2] variável 'interno' declarada e nunca usada
+    12 │     int interno = 1;
+                 ~
+
+RESULTADO
+═════════
+  Erros léxicos: 0 │ sintáticos: 0 │ semânticos: 8 │ avisos: 3
+  ✗ PROGRAMA REJEITADO
+

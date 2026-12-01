@@ -1,0 +1,78 @@
+
+CÓDIGO-FONTE — valido_basico.mini
+═════════════════════════════════
+    1 │ // Programa pequeno: declaração, expressão com conversão int → float e if
+    2 │ int x = 10;
+    3 │ float y = x * 2.5;
+    4 │ if (y > 20.0) {
+    5 │     print("grande");
+    6 │ }
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  ┌────┬───────────────┬──────────┬─────────┐
+  │ #  │ Token         │ Lexema   │ Lin:Col │
+  ├────┼───────────────┼──────────┼─────────┤
+  │ 1  │ INT           │ int      │ 2:1     │
+  │ 2  │ ID            │ x        │ 2:5     │
+  │ 3  │ ATRIB         │ =        │ 2:7     │
+  │ 4  │ NUM_INT       │ 10       │ 2:9     │
+  │ 5  │ PONTO_VIRGULA │ ;        │ 2:11    │
+  │ 6  │ FLOAT         │ float    │ 3:1     │
+  │ 7  │ ID            │ y        │ 3:7     │
+  │ 8  │ ATRIB         │ =        │ 3:9     │
+  │ 9  │ ID            │ x        │ 3:11    │
+  │ 10 │ VEZES         │ *        │ 3:13    │
+  │ 11 │ NUM_REAL      │ 2.5      │ 3:15    │
+  │ 12 │ PONTO_VIRGULA │ ;        │ 3:18    │
+  │ 13 │ IF            │ if       │ 4:1     │
+  │ 14 │ ABRE_PAR      │ (        │ 4:4     │
+  │ 15 │ ID            │ y        │ 4:5     │
+  │ 16 │ MAIOR         │ >        │ 4:7     │
+  │ 17 │ NUM_REAL      │ 20.0     │ 4:9     │
+  │ 18 │ FECHA_PAR     │ )        │ 4:13    │
+  │ 19 │ ABRE_CHAVE    │ {        │ 4:15    │
+  │ 20 │ PRINT         │ print    │ 5:5     │
+  │ 21 │ ABRE_PAR      │ (        │ 5:10    │
+  │ 22 │ LIT_STRING    │ "grande" │ 5:11    │
+  │ 23 │ FECHA_PAR     │ )        │ 5:19    │
+  │ 24 │ PONTO_VIRGULA │ ;        │ 5:20    │
+  │ 25 │ FECHA_CHAVE   │ }        │ 6:1     │
+  └────┴───────────────┴──────────┴─────────┘
+  25 token(s) reconhecido(s); 0 erro(s) léxico(s).
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  Programa reconhecido. Árvore sintática (14 nós):
+
+  Programa  [1:1]
+  ├── Declaracao int x  [2:5]
+  │   └── Literal 10 : int  [2:9]
+  ├── Declaracao float y  [3:7]
+  │   └── BinOp * : float  [3:13]
+  │       ├── Var x : int  [3:11]
+  │       └── Literal 2.5 : float  [3:15]
+  └── Se  [4:1]
+      ├── BinOp > : bool  [4:7]
+      │   ├── Var y : float  [4:5]
+      │   └── Literal 20.0 : float  [4:9]
+      └── Bloco  [4:15]
+          └── Escreva  [5:5]
+              └── Literal "grande" : string  [5:11]
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Tabela de símbolos:
+  ┌──────┬───────┬────────┬───────┬──────────────┬──────────────┬──────┬─────────────┐
+  │ Nome │ Tipo  │ Escopo │ Nível │ Declarada em │ Inicializada │ Usos │ Atribuições │
+  ├──────┼───────┼────────┼───────┼──────────────┼──────────────┼──────┼─────────────┤
+  │ x    │ int   │ global │ 0     │ 2:5          │ sim          │ 1    │ 1           │
+  │ y    │ float │ global │ 0     │ 3:7          │ sim          │ 1    │ 1           │
+  └──────┴───────┴────────┴───────┴──────────────┴──────────────┴──────┴─────────────┘
+  Nenhum erro semântico.
+
+RESULTADO
+═════════
+  Erros léxicos: 0 │ sintáticos: 0 │ semânticos: 0 │ avisos: 0
+  ✓ PROGRAMA ACEITO
+

@@ -1,0 +1,8 @@
+// Erros sintáticos: ';' ausente, expressão incompleta e ')' ausente
+int a = 10
+int b = 20;
+a = a + ;
+print(b);
+if (a > b {
+    print(a);
+}

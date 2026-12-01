@@ -1,0 +1,63 @@
+(* ======================================================================
+   Gramática livre de contexto da MiniLang — G = (V, Σ, P, programa)
+   Exatamente as regras usadas em sintatico.py (PLY / LALR(1)).
+   Terminais em MAIÚSCULAS (tokens de lexico.py); ε = cadeia vazia.
+   ====================================================================== *)
+
+programa     ::= lista_cmds
+
+lista_cmds   ::= lista_cmds cmd
+               | ε
+
+cmd          ::= declaracao ";"
+               | atribuicao ";"
+               | escreva ";"
+               | se
+               | enquanto
+               | para
+               | bloco
+               | error ";"                      (* recuperação de erros *)
+
+declaracao   ::= tipo ID
+               | tipo ID "=" expr
+
+tipo         ::= "int" | "float" | "bool" | "string"
+
+atribuicao   ::= ID "=" expr
+
+escreva      ::= "print" "(" expr ")"
+
+se           ::= "if" "(" expr ")" bloco
+               | "if" "(" expr ")" bloco "else" bloco
+               | "if" "(" expr ")" bloco "else" se
+
+enquanto     ::= "while" "(" expr ")" bloco
+
+para         ::= "for" "(" para_inicio ";" expr ";" para_passo ")" bloco
+para_inicio  ::= declaracao | atribuicao | ε
+para_passo   ::= atribuicao | ε
+
+bloco        ::= "{" lista_cmds "}"
+
+(* Expressões: um nível por precedência, do menor para o maior *)
+expr         ::= expr "||" expr_e          | expr_e
+expr_e       ::= expr_e "&&" igualdade     | igualdade
+igualdade    ::= igualdade "==" relacional | igualdade "!=" relacional | relacional
+relacional   ::= soma "<" soma  | soma "<=" soma
+               | soma ">" soma  | soma ">=" soma | soma     (* não associativo *)
+soma         ::= soma "+" produto | soma "-" produto | produto
+produto      ::= produto "*" unario | produto "/" unario
+               | produto "%" unario | unario
+unario       ::= "!" unario | "-" unario | primario
+primario     ::= NUM_INT | NUM_REAL | LIT_STRING | "true" | "false"
+               | ID | "(" expr ")"
+
+(* ----------------------------------------------------------------------
+   Tokens (definidos por expressões regulares em lexico.py)
+   ID         = [A-Za-z_][A-Za-z0-9_]*   (exceto palavras reservadas)
+   NUM_INT    = [0-9]+
+   NUM_REAL   = [0-9]+ "." [0-9]+
+   LIT_STRING = '"' ( [^"\\\n] | '\' . )* '"'
+   Ignorados  : espaços, tabulações, quebras de linha,
+                comentários  // ... (até o fim da linha)  e  /* ... */
+   ---------------------------------------------------------------------- *)

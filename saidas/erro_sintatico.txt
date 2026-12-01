@@ -1,0 +1,37 @@
+
+CÓDIGO-FONTE — erro_sintatico.mini
+══════════════════════════════════
+    1 │ // Erros sintáticos: ';' ausente, expressão incompleta e ')' ausente
+    2 │ int a = 10
+    3 │ int b = 20;
+    4 │ a = a + ;
+    5 │ print(b);
+    6 │ if (a > b {
+    7 │     print(a);
+    8 │ }
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  31 token(s) reconhecido(s); 0 erro(s) léxico(s).
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  [sintático] linha 3, coluna 1: falta ';' no fim da linha 2 (depois de '10'); encontrado 'int' na linha seguinte
+     3 │ int b = 20;
+         ^
+  [sintático] linha 4, coluna 9: token inesperado ';'; esperado: uma expressão (número, variável ou '(')
+     4 │ a = a + ;
+                 ^
+  [sintático] linha 6, coluna 11: token inesperado '{'; esperado: ')' (ou um operador)
+     6 │ if (a > b {
+                   ^
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Não executada: corrija primeiro os erros léxicos/sintáticos.
+
+RESULTADO
+═════════
+  Erros léxicos: 0 │ sintáticos: 3 │ semânticos: 0 │ avisos: 0
+  ✗ PROGRAMA REJEITADO
+

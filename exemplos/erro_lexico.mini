@@ -1,0 +1,6 @@
+// Erros léxicos: caractere inválido, operador incompleto e string não terminada
+int idade = 20;
+int x = idade @ 2;
+bool ok = idade > 18 & true;
+string s = "sem fim;
+print(idade);

@@ -1,0 +1,49 @@
+
+CÓDIGO-FONTE — erro_lexico.mini
+═══════════════════════════════
+    1 │ // Erros léxicos: caractere inválido, operador incompleto e string não terminada
+    2 │ int idade = 20;
+    3 │ int x = idade @ 2;
+    4 │ bool ok = idade > 18 & true;
+    5 │ string s = "sem fim;
+    6 │ print(idade);
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  27 token(s) reconhecido(s); 3 erro(s) léxico(s).
+  [léxico] linha 3, coluna 15: caractere inválido '@'
+     3 │ int x = idade @ 2;
+                       ^
+  [léxico] linha 4, coluna 22: operador incompleto '&' (esperado '&&')
+     4 │ bool ok = idade > 18 & true;
+                              ^
+  [léxico] linha 5, coluna 12: string não terminada (falta a aspa de fechamento ")
+     5 │ string s = "sem fim;
+                    ^
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  [sintático] linha 3, coluna 17: token inesperado '2' (número inteiro); esperado: ';' (ou um operador)
+     3 │ int x = idade @ 2;
+                         ^
+  [sintático] linha 4, coluna 24: token inesperado 'true'; esperado: ';' (ou um operador)
+     4 │ bool ok = idade > 18 & true;
+                                ^
+  [sintático] linha 6, coluna 1: token inesperado 'print'; esperado: uma expressão (número, variável ou '(')
+     6 │ print(idade);
+         ^
+  Árvore parcial (comandos com erro foram descartados na recuperação):
+
+  Programa  [1:1]
+  └── Declaracao int idade  [2:5]
+      └── Literal 20  [2:13]
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Não executada: corrija primeiro os erros léxicos/sintáticos.
+
+RESULTADO
+═════════
+  Erros léxicos: 3 │ sintáticos: 3 │ semânticos: 0 │ avisos: 0
+  ✗ PROGRAMA REJEITADO
+

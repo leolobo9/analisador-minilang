@@ -1,0 +1,2340 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> programa
+Rule 1     programa -> lista_cmds
+Rule 2     lista_cmds -> lista_cmds cmd
+Rule 3     lista_cmds -> vazio
+Rule 4     vazio -> <empty>
+Rule 5     cmd -> declaracao PONTO_VIRGULA
+Rule 6     cmd -> atribuicao PONTO_VIRGULA
+Rule 7     cmd -> escreva PONTO_VIRGULA
+Rule 8     cmd -> se
+Rule 9     cmd -> enquanto
+Rule 10    cmd -> para
+Rule 11    cmd -> bloco
+Rule 12    cmd -> error PONTO_VIRGULA
+Rule 13    declaracao -> tipo ID
+Rule 14    declaracao -> tipo ID ATRIB expr
+Rule 15    tipo -> INT
+Rule 16    tipo -> FLOAT
+Rule 17    tipo -> BOOL
+Rule 18    tipo -> STRING
+Rule 19    atribuicao -> ID ATRIB expr
+Rule 20    escreva -> PRINT ABRE_PAR expr FECHA_PAR
+Rule 21    se -> IF ABRE_PAR expr FECHA_PAR bloco
+Rule 22    se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco
+Rule 23    se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se
+Rule 24    enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco
+Rule 25    para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco
+Rule 26    para_inicio -> declaracao
+Rule 27    para_inicio -> atribuicao
+Rule 28    para_passo -> atribuicao
+Rule 29    para_inicio -> vazio
+Rule 30    para_passo -> vazio
+Rule 31    bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE
+Rule 32    expr -> expr OU expr_e
+Rule 33    expr_e -> expr_e E igualdade
+Rule 34    igualdade -> igualdade IGUAL relacional
+Rule 35    igualdade -> igualdade DIFERENTE relacional
+Rule 36    relacional -> soma MENOR soma
+Rule 37    relacional -> soma MENOR_IGUAL soma
+Rule 38    relacional -> soma MAIOR soma
+Rule 39    relacional -> soma MAIOR_IGUAL soma
+Rule 40    soma -> soma MAIS produto
+Rule 41    soma -> soma MENOS produto
+Rule 42    produto -> produto VEZES unario
+Rule 43    produto -> produto DIVIDE unario
+Rule 44    produto -> produto MOD unario
+Rule 45    expr -> expr_e
+Rule 46    expr_e -> igualdade
+Rule 47    igualdade -> relacional
+Rule 48    relacional -> soma
+Rule 49    soma -> produto
+Rule 50    produto -> unario
+Rule 51    unario -> primario
+Rule 52    unario -> NAO unario
+Rule 53    unario -> MENOS unario
+Rule 54    primario -> NUM_INT
+Rule 55    primario -> NUM_REAL
+Rule 56    primario -> LIT_STRING
+Rule 57    primario -> TRUE
+Rule 58    primario -> FALSE
+Rule 59    primario -> ID
+Rule 60    primario -> ABRE_PAR expr FECHA_PAR
+
+Terminals, with rules where they appear
+
+ABRE_CHAVE           : 31
+ABRE_PAR             : 20 21 22 23 24 25 60
+ATRIB                : 14 19
+BOOL                 : 17
+DIFERENTE            : 35
+DIVIDE               : 43
+E                    : 33
+ELSE                 : 22 23
+FALSE                : 58
+FECHA_CHAVE          : 31
+FECHA_PAR            : 20 21 22 23 24 25 60
+FLOAT                : 16
+FOR                  : 25
+ID                   : 13 14 19 59
+IF                   : 21 22 23
+IGUAL                : 34
+INT                  : 15
+LIT_STRING           : 56
+MAIOR                : 38
+MAIOR_IGUAL          : 39
+MAIS                 : 40
+MENOR                : 36
+MENOR_IGUAL          : 37
+MENOS                : 41 53
+MOD                  : 44
+NAO                  : 52
+NUM_INT              : 54
+NUM_REAL             : 55
+OU                   : 32
+PONTO_VIRGULA        : 5 6 7 12 25 25
+PRINT                : 20
+STRING               : 18
+TRUE                 : 57
+VEZES                : 42
+WHILE                : 24
+error                : 12
+
+Nonterminals, with rules where they appear
+
+atribuicao           : 6 27 28
+bloco                : 11 21 22 22 23 24 25
+cmd                  : 2
+declaracao           : 5 26
+enquanto             : 9
+escreva              : 7
+expr                 : 14 19 20 21 22 23 24 25 32 60
+expr_e               : 32 33 45
+igualdade            : 33 34 35 46
+lista_cmds           : 1 2 31
+para                 : 10
+para_inicio          : 25
+para_passo           : 25
+primario             : 51
+produto              : 40 41 42 43 44 49
+programa             : 0
+relacional           : 34 35 47
+se                   : 8 23
+soma                 : 36 36 37 37 38 38 39 39 40 41 48
+tipo                 : 13 14
+unario               : 42 43 44 50 52 53
+vazio                : 3 29 30
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . programa
+    (1) programa -> . lista_cmds
+    (2) lista_cmds -> . lista_cmds cmd
+    (3) lista_cmds -> . vazio
+    (4) vazio -> .
+
+    error           reduce using rule 4 (vazio -> .)
+    ID              reduce using rule 4 (vazio -> .)
+    PRINT           reduce using rule 4 (vazio -> .)
+    IF              reduce using rule 4 (vazio -> .)
+    WHILE           reduce using rule 4 (vazio -> .)
+    FOR             reduce using rule 4 (vazio -> .)
+    ABRE_CHAVE      reduce using rule 4 (vazio -> .)
+    INT             reduce using rule 4 (vazio -> .)
+    FLOAT           reduce using rule 4 (vazio -> .)
+    BOOL            reduce using rule 4 (vazio -> .)
+    STRING          reduce using rule 4 (vazio -> .)
+    $end            reduce using rule 4 (vazio -> .)
+
+    programa                       shift and go to state 1
+    lista_cmds                     shift and go to state 2
+    vazio                          shift and go to state 3
+
+state 1
+
+    (0) S' -> programa .
+
+
+
+state 2
+
+    (1) programa -> lista_cmds .
+    (2) lista_cmds -> lista_cmds . cmd
+    (5) cmd -> . declaracao PONTO_VIRGULA
+    (6) cmd -> . atribuicao PONTO_VIRGULA
+    (7) cmd -> . escreva PONTO_VIRGULA
+    (8) cmd -> . se
+    (9) cmd -> . enquanto
+    (10) cmd -> . para
+    (11) cmd -> . bloco
+    (12) cmd -> . error PONTO_VIRGULA
+    (13) declaracao -> . tipo ID
+    (14) declaracao -> . tipo ID ATRIB expr
+    (19) atribuicao -> . ID ATRIB expr
+    (20) escreva -> . PRINT ABRE_PAR expr FECHA_PAR
+    (21) se -> . IF ABRE_PAR expr FECHA_PAR bloco
+    (22) se -> . IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco
+    (23) se -> . IF ABRE_PAR expr FECHA_PAR bloco ELSE se
+    (24) enquanto -> . WHILE ABRE_PAR expr FECHA_PAR bloco
+    (25) para -> . FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco
+    (31) bloco -> . ABRE_CHAVE lista_cmds FECHA_CHAVE
+    (15) tipo -> . INT
+    (16) tipo -> . FLOAT
+    (17) tipo -> . BOOL
+    (18) tipo -> . STRING
+
+    $end            reduce using rule 1 (programa -> lista_cmds .)
+    error           shift and go to state 12
+    ID              shift and go to state 14
+    PRINT           shift and go to state 15
+    IF              shift and go to state 16
+    WHILE           shift and go to state 17
+    FOR             shift and go to state 18
+    ABRE_CHAVE      shift and go to state 19
+    INT             shift and go to state 20
+    FLOAT           shift and go to state 21
+    BOOL            shift and go to state 22
+    STRING          shift and go to state 23
+
+    cmd                            shift and go to state 4
+    declaracao                     shift and go to state 5
+    atribuicao                     shift and go to state 6
+    escreva                        shift and go to state 7
+    se                             shift and go to state 8
+    enquanto                       shift and go to state 9
+    para                           shift and go to state 10
+    bloco                          shift and go to state 11
+    tipo                           shift and go to state 13
+
+state 3
+
+    (3) lista_cmds -> vazio .
+
+    error           reduce using rule 3 (lista_cmds -> vazio .)
+    ID              reduce using rule 3 (lista_cmds -> vazio .)
+    PRINT           reduce using rule 3 (lista_cmds -> vazio .)
+    IF              reduce using rule 3 (lista_cmds -> vazio .)
+    WHILE           reduce using rule 3 (lista_cmds -> vazio .)
+    FOR             reduce using rule 3 (lista_cmds -> vazio .)
+    ABRE_CHAVE      reduce using rule 3 (lista_cmds -> vazio .)
+    INT             reduce using rule 3 (lista_cmds -> vazio .)
+    FLOAT           reduce using rule 3 (lista_cmds -> vazio .)
+    BOOL            reduce using rule 3 (lista_cmds -> vazio .)
+    STRING          reduce using rule 3 (lista_cmds -> vazio .)
+    $end            reduce using rule 3 (lista_cmds -> vazio .)
+    FECHA_CHAVE     reduce using rule 3 (lista_cmds -> vazio .)
+
+
+state 4
+
+    (2) lista_cmds -> lista_cmds cmd .
+
+    error           reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    ID              reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    PRINT           reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    IF              reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    WHILE           reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    FOR             reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    ABRE_CHAVE      reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    INT             reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    FLOAT           reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    BOOL            reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    STRING          reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    $end            reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+    FECHA_CHAVE     reduce using rule 2 (lista_cmds -> lista_cmds cmd .)
+
+
+state 5
+
+    (5) cmd -> declaracao . PONTO_VIRGULA
+
+    PONTO_VIRGULA   shift and go to state 24
+
+
+state 6
+
+    (6) cmd -> atribuicao . PONTO_VIRGULA
+
+    PONTO_VIRGULA   shift and go to state 25
+
+
+state 7
+
+    (7) cmd -> escreva . PONTO_VIRGULA
+
+    PONTO_VIRGULA   shift and go to state 26
+
+
+state 8
+
+    (8) cmd -> se .
+
+    error           reduce using rule 8 (cmd -> se .)
+    ID              reduce using rule 8 (cmd -> se .)
+    PRINT           reduce using rule 8 (cmd -> se .)
+    IF              reduce using rule 8 (cmd -> se .)
+    WHILE           reduce using rule 8 (cmd -> se .)
+    FOR             reduce using rule 8 (cmd -> se .)
+    ABRE_CHAVE      reduce using rule 8 (cmd -> se .)
+    INT             reduce using rule 8 (cmd -> se .)
+    FLOAT           reduce using rule 8 (cmd -> se .)
+    BOOL            reduce using rule 8 (cmd -> se .)
+    STRING          reduce using rule 8 (cmd -> se .)
+    $end            reduce using rule 8 (cmd -> se .)
+    FECHA_CHAVE     reduce using rule 8 (cmd -> se .)
+
+
+state 9
+
+    (9) cmd -> enquanto .
+
+    error           reduce using rule 9 (cmd -> enquanto .)
+    ID              reduce using rule 9 (cmd -> enquanto .)
+    PRINT           reduce using rule 9 (cmd -> enquanto .)
+    IF              reduce using rule 9 (cmd -> enquanto .)
+    WHILE           reduce using rule 9 (cmd -> enquanto .)
+    FOR             reduce using rule 9 (cmd -> enquanto .)
+    ABRE_CHAVE      reduce using rule 9 (cmd -> enquanto .)
+    INT             reduce using rule 9 (cmd -> enquanto .)
+    FLOAT           reduce using rule 9 (cmd -> enquanto .)
+    BOOL            reduce using rule 9 (cmd -> enquanto .)
+    STRING          reduce using rule 9 (cmd -> enquanto .)
+    $end            reduce using rule 9 (cmd -> enquanto .)
+    FECHA_CHAVE     reduce using rule 9 (cmd -> enquanto .)
+
+
+state 10
+
+    (10) cmd -> para .
+
+    error           reduce using rule 10 (cmd -> para .)
+    ID              reduce using rule 10 (cmd -> para .)
+    PRINT           reduce using rule 10 (cmd -> para .)
+    IF              reduce using rule 10 (cmd -> para .)
+    WHILE           reduce using rule 10 (cmd -> para .)
+    FOR             reduce using rule 10 (cmd -> para .)
+    ABRE_CHAVE      reduce using rule 10 (cmd -> para .)
+    INT             reduce using rule 10 (cmd -> para .)
+    FLOAT           reduce using rule 10 (cmd -> para .)
+    BOOL            reduce using rule 10 (cmd -> para .)
+    STRING          reduce using rule 10 (cmd -> para .)
+    $end            reduce using rule 10 (cmd -> para .)
+    FECHA_CHAVE     reduce using rule 10 (cmd -> para .)
+
+
+state 11
+
+    (11) cmd -> bloco .
+
+    error           reduce using rule 11 (cmd -> bloco .)
+    ID              reduce using rule 11 (cmd -> bloco .)
+    PRINT           reduce using rule 11 (cmd -> bloco .)
+    IF              reduce using rule 11 (cmd -> bloco .)
+    WHILE           reduce using rule 11 (cmd -> bloco .)
+    FOR             reduce using rule 11 (cmd -> bloco .)
+    ABRE_CHAVE      reduce using rule 11 (cmd -> bloco .)
+    INT             reduce using rule 11 (cmd -> bloco .)
+    FLOAT           reduce using rule 11 (cmd -> bloco .)
+    BOOL            reduce using rule 11 (cmd -> bloco .)
+    STRING          reduce using rule 11 (cmd -> bloco .)
+    $end            reduce using rule 11 (cmd -> bloco .)
+    FECHA_CHAVE     reduce using rule 11 (cmd -> bloco .)
+
+
+state 12
+
+    (12) cmd -> error . PONTO_VIRGULA
+
+    PONTO_VIRGULA   shift and go to state 27
+
+
+state 13
+
+    (13) declaracao -> tipo . ID
+    (14) declaracao -> tipo . ID ATRIB expr
+
+    ID              shift and go to state 28
+
+
+state 14
+
+    (19) atribuicao -> ID . ATRIB expr
+
+    ATRIB           shift and go to state 29
+
+
+state 15
+
+    (20) escreva -> PRINT . ABRE_PAR expr FECHA_PAR
+
+    ABRE_PAR        shift and go to state 30
+
+
+state 16
+
+    (21) se -> IF . ABRE_PAR expr FECHA_PAR bloco
+    (22) se -> IF . ABRE_PAR expr FECHA_PAR bloco ELSE bloco
+    (23) se -> IF . ABRE_PAR expr FECHA_PAR bloco ELSE se
+
+    ABRE_PAR        shift and go to state 31
+
+
+state 17
+
+    (24) enquanto -> WHILE . ABRE_PAR expr FECHA_PAR bloco
+
+    ABRE_PAR        shift and go to state 32
+
+
+state 18
+
+    (25) para -> FOR . ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco
+
+    ABRE_PAR        shift and go to state 33
+
+
+state 19
+
+    (31) bloco -> ABRE_CHAVE . lista_cmds FECHA_CHAVE
+    (2) lista_cmds -> . lista_cmds cmd
+    (3) lista_cmds -> . vazio
+    (4) vazio -> .
+
+    FECHA_CHAVE     reduce using rule 4 (vazio -> .)
+    error           reduce using rule 4 (vazio -> .)
+    ID              reduce using rule 4 (vazio -> .)
+    PRINT           reduce using rule 4 (vazio -> .)
+    IF              reduce using rule 4 (vazio -> .)
+    WHILE           reduce using rule 4 (vazio -> .)
+    FOR             reduce using rule 4 (vazio -> .)
+    ABRE_CHAVE      reduce using rule 4 (vazio -> .)
+    INT             reduce using rule 4 (vazio -> .)
+    FLOAT           reduce using rule 4 (vazio -> .)
+    BOOL            reduce using rule 4 (vazio -> .)
+    STRING          reduce using rule 4 (vazio -> .)
+
+    lista_cmds                     shift and go to state 34
+    vazio                          shift and go to state 3
+
+state 20
+
+    (15) tipo -> INT .
+
+    ID              reduce using rule 15 (tipo -> INT .)
+
+
+state 21
+
+    (16) tipo -> FLOAT .
+
+    ID              reduce using rule 16 (tipo -> FLOAT .)
+
+
+state 22
+
+    (17) tipo -> BOOL .
+
+    ID              reduce using rule 17 (tipo -> BOOL .)
+
+
+state 23
+
+    (18) tipo -> STRING .
+
+    ID              reduce using rule 18 (tipo -> STRING .)
+
+
+state 24
+
+    (5) cmd -> declaracao PONTO_VIRGULA .
+
+    error           reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    ID              reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    PRINT           reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    IF              reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    WHILE           reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    FOR             reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    ABRE_CHAVE      reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    INT             reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    FLOAT           reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    BOOL            reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    STRING          reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    $end            reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+    FECHA_CHAVE     reduce using rule 5 (cmd -> declaracao PONTO_VIRGULA .)
+
+
+state 25
+
+    (6) cmd -> atribuicao PONTO_VIRGULA .
+
+    error           reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    ID              reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    PRINT           reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    IF              reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    WHILE           reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    FOR             reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    ABRE_CHAVE      reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    INT             reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    FLOAT           reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    BOOL            reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    STRING          reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    $end            reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+    FECHA_CHAVE     reduce using rule 6 (cmd -> atribuicao PONTO_VIRGULA .)
+
+
+state 26
+
+    (7) cmd -> escreva PONTO_VIRGULA .
+
+    error           reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    ID              reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    PRINT           reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    IF              reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    WHILE           reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    FOR             reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    ABRE_CHAVE      reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    INT             reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    FLOAT           reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    BOOL            reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    STRING          reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    $end            reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+    FECHA_CHAVE     reduce using rule 7 (cmd -> escreva PONTO_VIRGULA .)
+
+
+state 27
+
+    (12) cmd -> error PONTO_VIRGULA .
+
+    error           reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    ID              reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    PRINT           reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    IF              reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    WHILE           reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    FOR             reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    ABRE_CHAVE      reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    INT             reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    FLOAT           reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    BOOL            reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    STRING          reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    $end            reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+    FECHA_CHAVE     reduce using rule 12 (cmd -> error PONTO_VIRGULA .)
+
+
+state 28
+
+    (13) declaracao -> tipo ID .
+    (14) declaracao -> tipo ID . ATRIB expr
+
+    PONTO_VIRGULA   reduce using rule 13 (declaracao -> tipo ID .)
+    ATRIB           shift and go to state 35
+
+
+state 29
+
+    (19) atribuicao -> ID ATRIB . expr
+    (32) expr -> . expr OU expr_e
+    (45) expr -> . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr                           shift and go to state 37
+    expr_e                         shift and go to state 38
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 30
+
+    (20) escreva -> PRINT ABRE_PAR . expr FECHA_PAR
+    (32) expr -> . expr OU expr_e
+    (45) expr -> . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr                           shift and go to state 53
+    expr_e                         shift and go to state 38
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 31
+
+    (21) se -> IF ABRE_PAR . expr FECHA_PAR bloco
+    (22) se -> IF ABRE_PAR . expr FECHA_PAR bloco ELSE bloco
+    (23) se -> IF ABRE_PAR . expr FECHA_PAR bloco ELSE se
+    (32) expr -> . expr OU expr_e
+    (45) expr -> . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr                           shift and go to state 54
+    expr_e                         shift and go to state 38
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 32
+
+    (24) enquanto -> WHILE ABRE_PAR . expr FECHA_PAR bloco
+    (32) expr -> . expr OU expr_e
+    (45) expr -> . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr                           shift and go to state 55
+    expr_e                         shift and go to state 38
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 33
+
+    (25) para -> FOR ABRE_PAR . para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco
+    (26) para_inicio -> . declaracao
+    (27) para_inicio -> . atribuicao
+    (29) para_inicio -> . vazio
+    (13) declaracao -> . tipo ID
+    (14) declaracao -> . tipo ID ATRIB expr
+    (19) atribuicao -> . ID ATRIB expr
+    (4) vazio -> .
+    (15) tipo -> . INT
+    (16) tipo -> . FLOAT
+    (17) tipo -> . BOOL
+    (18) tipo -> . STRING
+
+    ID              shift and go to state 14
+    PONTO_VIRGULA   reduce using rule 4 (vazio -> .)
+    INT             shift and go to state 20
+    FLOAT           shift and go to state 21
+    BOOL            shift and go to state 22
+    STRING          shift and go to state 23
+
+    para_inicio                    shift and go to state 56
+    declaracao                     shift and go to state 57
+    atribuicao                     shift and go to state 58
+    vazio                          shift and go to state 59
+    tipo                           shift and go to state 13
+
+state 34
+
+    (31) bloco -> ABRE_CHAVE lista_cmds . FECHA_CHAVE
+    (2) lista_cmds -> lista_cmds . cmd
+    (5) cmd -> . declaracao PONTO_VIRGULA
+    (6) cmd -> . atribuicao PONTO_VIRGULA
+    (7) cmd -> . escreva PONTO_VIRGULA
+    (8) cmd -> . se
+    (9) cmd -> . enquanto
+    (10) cmd -> . para
+    (11) cmd -> . bloco
+    (12) cmd -> . error PONTO_VIRGULA
+    (13) declaracao -> . tipo ID
+    (14) declaracao -> . tipo ID ATRIB expr
+    (19) atribuicao -> . ID ATRIB expr
+    (20) escreva -> . PRINT ABRE_PAR expr FECHA_PAR
+    (21) se -> . IF ABRE_PAR expr FECHA_PAR bloco
+    (22) se -> . IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco
+    (23) se -> . IF ABRE_PAR expr FECHA_PAR bloco ELSE se
+    (24) enquanto -> . WHILE ABRE_PAR expr FECHA_PAR bloco
+    (25) para -> . FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco
+    (31) bloco -> . ABRE_CHAVE lista_cmds FECHA_CHAVE
+    (15) tipo -> . INT
+    (16) tipo -> . FLOAT
+    (17) tipo -> . BOOL
+    (18) tipo -> . STRING
+
+    FECHA_CHAVE     shift and go to state 60
+    error           shift and go to state 12
+    ID              shift and go to state 14
+    PRINT           shift and go to state 15
+    IF              shift and go to state 16
+    WHILE           shift and go to state 17
+    FOR             shift and go to state 18
+    ABRE_CHAVE      shift and go to state 19
+    INT             shift and go to state 20
+    FLOAT           shift and go to state 21
+    BOOL            shift and go to state 22
+    STRING          shift and go to state 23
+
+    cmd                            shift and go to state 4
+    declaracao                     shift and go to state 5
+    atribuicao                     shift and go to state 6
+    escreva                        shift and go to state 7
+    se                             shift and go to state 8
+    enquanto                       shift and go to state 9
+    para                           shift and go to state 10
+    bloco                          shift and go to state 11
+    tipo                           shift and go to state 13
+
+state 35
+
+    (14) declaracao -> tipo ID ATRIB . expr
+    (32) expr -> . expr OU expr_e
+    (45) expr -> . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr                           shift and go to state 61
+    expr_e                         shift and go to state 38
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 36
+
+    (59) primario -> ID .
+
+    VEZES           reduce using rule 59 (primario -> ID .)
+    DIVIDE          reduce using rule 59 (primario -> ID .)
+    MOD             reduce using rule 59 (primario -> ID .)
+    MENOR           reduce using rule 59 (primario -> ID .)
+    MENOR_IGUAL     reduce using rule 59 (primario -> ID .)
+    MAIOR           reduce using rule 59 (primario -> ID .)
+    MAIOR_IGUAL     reduce using rule 59 (primario -> ID .)
+    MAIS            reduce using rule 59 (primario -> ID .)
+    MENOS           reduce using rule 59 (primario -> ID .)
+    IGUAL           reduce using rule 59 (primario -> ID .)
+    DIFERENTE       reduce using rule 59 (primario -> ID .)
+    E               reduce using rule 59 (primario -> ID .)
+    OU              reduce using rule 59 (primario -> ID .)
+    PONTO_VIRGULA   reduce using rule 59 (primario -> ID .)
+    FECHA_PAR       reduce using rule 59 (primario -> ID .)
+
+
+state 37
+
+    (19) atribuicao -> ID ATRIB expr .
+    (32) expr -> expr . OU expr_e
+
+    PONTO_VIRGULA   reduce using rule 19 (atribuicao -> ID ATRIB expr .)
+    FECHA_PAR       reduce using rule 19 (atribuicao -> ID ATRIB expr .)
+    OU              shift and go to state 62
+
+
+state 38
+
+    (45) expr -> expr_e .
+    (33) expr_e -> expr_e . E igualdade
+
+    OU              reduce using rule 45 (expr -> expr_e .)
+    PONTO_VIRGULA   reduce using rule 45 (expr -> expr_e .)
+    FECHA_PAR       reduce using rule 45 (expr -> expr_e .)
+    E               shift and go to state 63
+
+
+state 39
+
+    (46) expr_e -> igualdade .
+    (34) igualdade -> igualdade . IGUAL relacional
+    (35) igualdade -> igualdade . DIFERENTE relacional
+
+    E               reduce using rule 46 (expr_e -> igualdade .)
+    OU              reduce using rule 46 (expr_e -> igualdade .)
+    PONTO_VIRGULA   reduce using rule 46 (expr_e -> igualdade .)
+    FECHA_PAR       reduce using rule 46 (expr_e -> igualdade .)
+    IGUAL           shift and go to state 64
+    DIFERENTE       shift and go to state 65
+
+
+state 40
+
+    (47) igualdade -> relacional .
+
+    IGUAL           reduce using rule 47 (igualdade -> relacional .)
+    DIFERENTE       reduce using rule 47 (igualdade -> relacional .)
+    E               reduce using rule 47 (igualdade -> relacional .)
+    OU              reduce using rule 47 (igualdade -> relacional .)
+    PONTO_VIRGULA   reduce using rule 47 (igualdade -> relacional .)
+    FECHA_PAR       reduce using rule 47 (igualdade -> relacional .)
+
+
+state 41
+
+    (36) relacional -> soma . MENOR soma
+    (37) relacional -> soma . MENOR_IGUAL soma
+    (38) relacional -> soma . MAIOR soma
+    (39) relacional -> soma . MAIOR_IGUAL soma
+    (48) relacional -> soma .
+    (40) soma -> soma . MAIS produto
+    (41) soma -> soma . MENOS produto
+
+    MENOR           shift and go to state 66
+    MENOR_IGUAL     shift and go to state 67
+    MAIOR           shift and go to state 68
+    MAIOR_IGUAL     shift and go to state 69
+    IGUAL           reduce using rule 48 (relacional -> soma .)
+    DIFERENTE       reduce using rule 48 (relacional -> soma .)
+    E               reduce using rule 48 (relacional -> soma .)
+    OU              reduce using rule 48 (relacional -> soma .)
+    PONTO_VIRGULA   reduce using rule 48 (relacional -> soma .)
+    FECHA_PAR       reduce using rule 48 (relacional -> soma .)
+    MAIS            shift and go to state 70
+    MENOS           shift and go to state 71
+
+
+state 42
+
+    (49) soma -> produto .
+    (42) produto -> produto . VEZES unario
+    (43) produto -> produto . DIVIDE unario
+    (44) produto -> produto . MOD unario
+
+    MENOR           reduce using rule 49 (soma -> produto .)
+    MENOR_IGUAL     reduce using rule 49 (soma -> produto .)
+    MAIOR           reduce using rule 49 (soma -> produto .)
+    MAIOR_IGUAL     reduce using rule 49 (soma -> produto .)
+    MAIS            reduce using rule 49 (soma -> produto .)
+    MENOS           reduce using rule 49 (soma -> produto .)
+    IGUAL           reduce using rule 49 (soma -> produto .)
+    DIFERENTE       reduce using rule 49 (soma -> produto .)
+    E               reduce using rule 49 (soma -> produto .)
+    OU              reduce using rule 49 (soma -> produto .)
+    PONTO_VIRGULA   reduce using rule 49 (soma -> produto .)
+    FECHA_PAR       reduce using rule 49 (soma -> produto .)
+    VEZES           shift and go to state 72
+    DIVIDE          shift and go to state 73
+    MOD             shift and go to state 74
+
+
+state 43
+
+    (53) unario -> MENOS . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    unario                         shift and go to state 75
+    primario                       shift and go to state 45
+
+state 44
+
+    (50) produto -> unario .
+
+    VEZES           reduce using rule 50 (produto -> unario .)
+    DIVIDE          reduce using rule 50 (produto -> unario .)
+    MOD             reduce using rule 50 (produto -> unario .)
+    MENOR           reduce using rule 50 (produto -> unario .)
+    MENOR_IGUAL     reduce using rule 50 (produto -> unario .)
+    MAIOR           reduce using rule 50 (produto -> unario .)
+    MAIOR_IGUAL     reduce using rule 50 (produto -> unario .)
+    MAIS            reduce using rule 50 (produto -> unario .)
+    MENOS           reduce using rule 50 (produto -> unario .)
+    IGUAL           reduce using rule 50 (produto -> unario .)
+    DIFERENTE       reduce using rule 50 (produto -> unario .)
+    E               reduce using rule 50 (produto -> unario .)
+    OU              reduce using rule 50 (produto -> unario .)
+    PONTO_VIRGULA   reduce using rule 50 (produto -> unario .)
+    FECHA_PAR       reduce using rule 50 (produto -> unario .)
+
+
+state 45
+
+    (51) unario -> primario .
+
+    VEZES           reduce using rule 51 (unario -> primario .)
+    DIVIDE          reduce using rule 51 (unario -> primario .)
+    MOD             reduce using rule 51 (unario -> primario .)
+    MENOR           reduce using rule 51 (unario -> primario .)
+    MENOR_IGUAL     reduce using rule 51 (unario -> primario .)
+    MAIOR           reduce using rule 51 (unario -> primario .)
+    MAIOR_IGUAL     reduce using rule 51 (unario -> primario .)
+    MAIS            reduce using rule 51 (unario -> primario .)
+    MENOS           reduce using rule 51 (unario -> primario .)
+    IGUAL           reduce using rule 51 (unario -> primario .)
+    DIFERENTE       reduce using rule 51 (unario -> primario .)
+    E               reduce using rule 51 (unario -> primario .)
+    OU              reduce using rule 51 (unario -> primario .)
+    PONTO_VIRGULA   reduce using rule 51 (unario -> primario .)
+    FECHA_PAR       reduce using rule 51 (unario -> primario .)
+
+
+state 46
+
+    (52) unario -> NAO . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    unario                         shift and go to state 76
+    primario                       shift and go to state 45
+
+state 47
+
+    (54) primario -> NUM_INT .
+
+    VEZES           reduce using rule 54 (primario -> NUM_INT .)
+    DIVIDE          reduce using rule 54 (primario -> NUM_INT .)
+    MOD             reduce using rule 54 (primario -> NUM_INT .)
+    MENOR           reduce using rule 54 (primario -> NUM_INT .)
+    MENOR_IGUAL     reduce using rule 54 (primario -> NUM_INT .)
+    MAIOR           reduce using rule 54 (primario -> NUM_INT .)
+    MAIOR_IGUAL     reduce using rule 54 (primario -> NUM_INT .)
+    MAIS            reduce using rule 54 (primario -> NUM_INT .)
+    MENOS           reduce using rule 54 (primario -> NUM_INT .)
+    IGUAL           reduce using rule 54 (primario -> NUM_INT .)
+    DIFERENTE       reduce using rule 54 (primario -> NUM_INT .)
+    E               reduce using rule 54 (primario -> NUM_INT .)
+    OU              reduce using rule 54 (primario -> NUM_INT .)
+    PONTO_VIRGULA   reduce using rule 54 (primario -> NUM_INT .)
+    FECHA_PAR       reduce using rule 54 (primario -> NUM_INT .)
+
+
+state 48
+
+    (55) primario -> NUM_REAL .
+
+    VEZES           reduce using rule 55 (primario -> NUM_REAL .)
+    DIVIDE          reduce using rule 55 (primario -> NUM_REAL .)
+    MOD             reduce using rule 55 (primario -> NUM_REAL .)
+    MENOR           reduce using rule 55 (primario -> NUM_REAL .)
+    MENOR_IGUAL     reduce using rule 55 (primario -> NUM_REAL .)
+    MAIOR           reduce using rule 55 (primario -> NUM_REAL .)
+    MAIOR_IGUAL     reduce using rule 55 (primario -> NUM_REAL .)
+    MAIS            reduce using rule 55 (primario -> NUM_REAL .)
+    MENOS           reduce using rule 55 (primario -> NUM_REAL .)
+    IGUAL           reduce using rule 55 (primario -> NUM_REAL .)
+    DIFERENTE       reduce using rule 55 (primario -> NUM_REAL .)
+    E               reduce using rule 55 (primario -> NUM_REAL .)
+    OU              reduce using rule 55 (primario -> NUM_REAL .)
+    PONTO_VIRGULA   reduce using rule 55 (primario -> NUM_REAL .)
+    FECHA_PAR       reduce using rule 55 (primario -> NUM_REAL .)
+
+
+state 49
+
+    (56) primario -> LIT_STRING .
+
+    VEZES           reduce using rule 56 (primario -> LIT_STRING .)
+    DIVIDE          reduce using rule 56 (primario -> LIT_STRING .)
+    MOD             reduce using rule 56 (primario -> LIT_STRING .)
+    MENOR           reduce using rule 56 (primario -> LIT_STRING .)
+    MENOR_IGUAL     reduce using rule 56 (primario -> LIT_STRING .)
+    MAIOR           reduce using rule 56 (primario -> LIT_STRING .)
+    MAIOR_IGUAL     reduce using rule 56 (primario -> LIT_STRING .)
+    MAIS            reduce using rule 56 (primario -> LIT_STRING .)
+    MENOS           reduce using rule 56 (primario -> LIT_STRING .)
+    IGUAL           reduce using rule 56 (primario -> LIT_STRING .)
+    DIFERENTE       reduce using rule 56 (primario -> LIT_STRING .)
+    E               reduce using rule 56 (primario -> LIT_STRING .)
+    OU              reduce using rule 56 (primario -> LIT_STRING .)
+    PONTO_VIRGULA   reduce using rule 56 (primario -> LIT_STRING .)
+    FECHA_PAR       reduce using rule 56 (primario -> LIT_STRING .)
+
+
+state 50
+
+    (57) primario -> TRUE .
+
+    VEZES           reduce using rule 57 (primario -> TRUE .)
+    DIVIDE          reduce using rule 57 (primario -> TRUE .)
+    MOD             reduce using rule 57 (primario -> TRUE .)
+    MENOR           reduce using rule 57 (primario -> TRUE .)
+    MENOR_IGUAL     reduce using rule 57 (primario -> TRUE .)
+    MAIOR           reduce using rule 57 (primario -> TRUE .)
+    MAIOR_IGUAL     reduce using rule 57 (primario -> TRUE .)
+    MAIS            reduce using rule 57 (primario -> TRUE .)
+    MENOS           reduce using rule 57 (primario -> TRUE .)
+    IGUAL           reduce using rule 57 (primario -> TRUE .)
+    DIFERENTE       reduce using rule 57 (primario -> TRUE .)
+    E               reduce using rule 57 (primario -> TRUE .)
+    OU              reduce using rule 57 (primario -> TRUE .)
+    PONTO_VIRGULA   reduce using rule 57 (primario -> TRUE .)
+    FECHA_PAR       reduce using rule 57 (primario -> TRUE .)
+
+
+state 51
+
+    (58) primario -> FALSE .
+
+    VEZES           reduce using rule 58 (primario -> FALSE .)
+    DIVIDE          reduce using rule 58 (primario -> FALSE .)
+    MOD             reduce using rule 58 (primario -> FALSE .)
+    MENOR           reduce using rule 58 (primario -> FALSE .)
+    MENOR_IGUAL     reduce using rule 58 (primario -> FALSE .)
+    MAIOR           reduce using rule 58 (primario -> FALSE .)
+    MAIOR_IGUAL     reduce using rule 58 (primario -> FALSE .)
+    MAIS            reduce using rule 58 (primario -> FALSE .)
+    MENOS           reduce using rule 58 (primario -> FALSE .)
+    IGUAL           reduce using rule 58 (primario -> FALSE .)
+    DIFERENTE       reduce using rule 58 (primario -> FALSE .)
+    E               reduce using rule 58 (primario -> FALSE .)
+    OU              reduce using rule 58 (primario -> FALSE .)
+    PONTO_VIRGULA   reduce using rule 58 (primario -> FALSE .)
+    FECHA_PAR       reduce using rule 58 (primario -> FALSE .)
+
+
+state 52
+
+    (60) primario -> ABRE_PAR . expr FECHA_PAR
+    (32) expr -> . expr OU expr_e
+    (45) expr -> . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr                           shift and go to state 77
+    expr_e                         shift and go to state 38
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 53
+
+    (20) escreva -> PRINT ABRE_PAR expr . FECHA_PAR
+    (32) expr -> expr . OU expr_e
+
+    FECHA_PAR       shift and go to state 78
+    OU              shift and go to state 62
+
+
+state 54
+
+    (21) se -> IF ABRE_PAR expr . FECHA_PAR bloco
+    (22) se -> IF ABRE_PAR expr . FECHA_PAR bloco ELSE bloco
+    (23) se -> IF ABRE_PAR expr . FECHA_PAR bloco ELSE se
+    (32) expr -> expr . OU expr_e
+
+    FECHA_PAR       shift and go to state 79
+    OU              shift and go to state 62
+
+
+state 55
+
+    (24) enquanto -> WHILE ABRE_PAR expr . FECHA_PAR bloco
+    (32) expr -> expr . OU expr_e
+
+    FECHA_PAR       shift and go to state 80
+    OU              shift and go to state 62
+
+
+state 56
+
+    (25) para -> FOR ABRE_PAR para_inicio . PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco
+
+    PONTO_VIRGULA   shift and go to state 81
+
+
+state 57
+
+    (26) para_inicio -> declaracao .
+
+    PONTO_VIRGULA   reduce using rule 26 (para_inicio -> declaracao .)
+
+
+state 58
+
+    (27) para_inicio -> atribuicao .
+
+    PONTO_VIRGULA   reduce using rule 27 (para_inicio -> atribuicao .)
+
+
+state 59
+
+    (29) para_inicio -> vazio .
+
+    PONTO_VIRGULA   reduce using rule 29 (para_inicio -> vazio .)
+
+
+state 60
+
+    (31) bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .
+
+    error           reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    ID              reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    PRINT           reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    IF              reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    WHILE           reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    FOR             reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    ABRE_CHAVE      reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    INT             reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    FLOAT           reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    BOOL            reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    STRING          reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    $end            reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    FECHA_CHAVE     reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+    ELSE            reduce using rule 31 (bloco -> ABRE_CHAVE lista_cmds FECHA_CHAVE .)
+
+
+state 61
+
+    (14) declaracao -> tipo ID ATRIB expr .
+    (32) expr -> expr . OU expr_e
+
+    PONTO_VIRGULA   reduce using rule 14 (declaracao -> tipo ID ATRIB expr .)
+    OU              shift and go to state 62
+
+
+state 62
+
+    (32) expr -> expr OU . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr_e                         shift and go to state 82
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 63
+
+    (33) expr_e -> expr_e E . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    igualdade                      shift and go to state 83
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 64
+
+    (34) igualdade -> igualdade IGUAL . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    relacional                     shift and go to state 84
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 65
+
+    (35) igualdade -> igualdade DIFERENTE . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    relacional                     shift and go to state 85
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 66
+
+    (36) relacional -> soma MENOR . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    soma                           shift and go to state 86
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 67
+
+    (37) relacional -> soma MENOR_IGUAL . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    soma                           shift and go to state 87
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 68
+
+    (38) relacional -> soma MAIOR . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    soma                           shift and go to state 88
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 69
+
+    (39) relacional -> soma MAIOR_IGUAL . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    soma                           shift and go to state 89
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 70
+
+    (40) soma -> soma MAIS . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    produto                        shift and go to state 90
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 71
+
+    (41) soma -> soma MENOS . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    produto                        shift and go to state 91
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 72
+
+    (42) produto -> produto VEZES . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    unario                         shift and go to state 92
+    primario                       shift and go to state 45
+
+state 73
+
+    (43) produto -> produto DIVIDE . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    unario                         shift and go to state 93
+    primario                       shift and go to state 45
+
+state 74
+
+    (44) produto -> produto MOD . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    unario                         shift and go to state 94
+    primario                       shift and go to state 45
+
+state 75
+
+    (53) unario -> MENOS unario .
+
+    VEZES           reduce using rule 53 (unario -> MENOS unario .)
+    DIVIDE          reduce using rule 53 (unario -> MENOS unario .)
+    MOD             reduce using rule 53 (unario -> MENOS unario .)
+    MENOR           reduce using rule 53 (unario -> MENOS unario .)
+    MENOR_IGUAL     reduce using rule 53 (unario -> MENOS unario .)
+    MAIOR           reduce using rule 53 (unario -> MENOS unario .)
+    MAIOR_IGUAL     reduce using rule 53 (unario -> MENOS unario .)
+    MAIS            reduce using rule 53 (unario -> MENOS unario .)
+    MENOS           reduce using rule 53 (unario -> MENOS unario .)
+    IGUAL           reduce using rule 53 (unario -> MENOS unario .)
+    DIFERENTE       reduce using rule 53 (unario -> MENOS unario .)
+    E               reduce using rule 53 (unario -> MENOS unario .)
+    OU              reduce using rule 53 (unario -> MENOS unario .)
+    PONTO_VIRGULA   reduce using rule 53 (unario -> MENOS unario .)
+    FECHA_PAR       reduce using rule 53 (unario -> MENOS unario .)
+
+
+state 76
+
+    (52) unario -> NAO unario .
+
+    VEZES           reduce using rule 52 (unario -> NAO unario .)
+    DIVIDE          reduce using rule 52 (unario -> NAO unario .)
+    MOD             reduce using rule 52 (unario -> NAO unario .)
+    MENOR           reduce using rule 52 (unario -> NAO unario .)
+    MENOR_IGUAL     reduce using rule 52 (unario -> NAO unario .)
+    MAIOR           reduce using rule 52 (unario -> NAO unario .)
+    MAIOR_IGUAL     reduce using rule 52 (unario -> NAO unario .)
+    MAIS            reduce using rule 52 (unario -> NAO unario .)
+    MENOS           reduce using rule 52 (unario -> NAO unario .)
+    IGUAL           reduce using rule 52 (unario -> NAO unario .)
+    DIFERENTE       reduce using rule 52 (unario -> NAO unario .)
+    E               reduce using rule 52 (unario -> NAO unario .)
+    OU              reduce using rule 52 (unario -> NAO unario .)
+    PONTO_VIRGULA   reduce using rule 52 (unario -> NAO unario .)
+    FECHA_PAR       reduce using rule 52 (unario -> NAO unario .)
+
+
+state 77
+
+    (60) primario -> ABRE_PAR expr . FECHA_PAR
+    (32) expr -> expr . OU expr_e
+
+    FECHA_PAR       shift and go to state 95
+    OU              shift and go to state 62
+
+
+state 78
+
+    (20) escreva -> PRINT ABRE_PAR expr FECHA_PAR .
+
+    PONTO_VIRGULA   reduce using rule 20 (escreva -> PRINT ABRE_PAR expr FECHA_PAR .)
+
+
+state 79
+
+    (21) se -> IF ABRE_PAR expr FECHA_PAR . bloco
+    (22) se -> IF ABRE_PAR expr FECHA_PAR . bloco ELSE bloco
+    (23) se -> IF ABRE_PAR expr FECHA_PAR . bloco ELSE se
+    (31) bloco -> . ABRE_CHAVE lista_cmds FECHA_CHAVE
+
+    ABRE_CHAVE      shift and go to state 19
+
+    bloco                          shift and go to state 96
+
+state 80
+
+    (24) enquanto -> WHILE ABRE_PAR expr FECHA_PAR . bloco
+    (31) bloco -> . ABRE_CHAVE lista_cmds FECHA_CHAVE
+
+    ABRE_CHAVE      shift and go to state 19
+
+    bloco                          shift and go to state 97
+
+state 81
+
+    (25) para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA . expr PONTO_VIRGULA para_passo FECHA_PAR bloco
+    (32) expr -> . expr OU expr_e
+    (45) expr -> . expr_e
+    (33) expr_e -> . expr_e E igualdade
+    (46) expr_e -> . igualdade
+    (34) igualdade -> . igualdade IGUAL relacional
+    (35) igualdade -> . igualdade DIFERENTE relacional
+    (47) igualdade -> . relacional
+    (36) relacional -> . soma MENOR soma
+    (37) relacional -> . soma MENOR_IGUAL soma
+    (38) relacional -> . soma MAIOR soma
+    (39) relacional -> . soma MAIOR_IGUAL soma
+    (48) relacional -> . soma
+    (40) soma -> . soma MAIS produto
+    (41) soma -> . soma MENOS produto
+    (49) soma -> . produto
+    (42) produto -> . produto VEZES unario
+    (43) produto -> . produto DIVIDE unario
+    (44) produto -> . produto MOD unario
+    (50) produto -> . unario
+    (51) unario -> . primario
+    (52) unario -> . NAO unario
+    (53) unario -> . MENOS unario
+    (54) primario -> . NUM_INT
+    (55) primario -> . NUM_REAL
+    (56) primario -> . LIT_STRING
+    (57) primario -> . TRUE
+    (58) primario -> . FALSE
+    (59) primario -> . ID
+    (60) primario -> . ABRE_PAR expr FECHA_PAR
+
+    NAO             shift and go to state 46
+    MENOS           shift and go to state 43
+    NUM_INT         shift and go to state 47
+    NUM_REAL        shift and go to state 48
+    LIT_STRING      shift and go to state 49
+    TRUE            shift and go to state 50
+    FALSE           shift and go to state 51
+    ID              shift and go to state 36
+    ABRE_PAR        shift and go to state 52
+
+    expr                           shift and go to state 98
+    expr_e                         shift and go to state 38
+    igualdade                      shift and go to state 39
+    relacional                     shift and go to state 40
+    soma                           shift and go to state 41
+    produto                        shift and go to state 42
+    unario                         shift and go to state 44
+    primario                       shift and go to state 45
+
+state 82
+
+    (32) expr -> expr OU expr_e .
+    (33) expr_e -> expr_e . E igualdade
+
+    OU              reduce using rule 32 (expr -> expr OU expr_e .)
+    PONTO_VIRGULA   reduce using rule 32 (expr -> expr OU expr_e .)
+    FECHA_PAR       reduce using rule 32 (expr -> expr OU expr_e .)
+    E               shift and go to state 63
+
+
+state 83
+
+    (33) expr_e -> expr_e E igualdade .
+    (34) igualdade -> igualdade . IGUAL relacional
+    (35) igualdade -> igualdade . DIFERENTE relacional
+
+    E               reduce using rule 33 (expr_e -> expr_e E igualdade .)
+    OU              reduce using rule 33 (expr_e -> expr_e E igualdade .)
+    PONTO_VIRGULA   reduce using rule 33 (expr_e -> expr_e E igualdade .)
+    FECHA_PAR       reduce using rule 33 (expr_e -> expr_e E igualdade .)
+    IGUAL           shift and go to state 64
+    DIFERENTE       shift and go to state 65
+
+
+state 84
+
+    (34) igualdade -> igualdade IGUAL relacional .
+
+    IGUAL           reduce using rule 34 (igualdade -> igualdade IGUAL relacional .)
+    DIFERENTE       reduce using rule 34 (igualdade -> igualdade IGUAL relacional .)
+    E               reduce using rule 34 (igualdade -> igualdade IGUAL relacional .)
+    OU              reduce using rule 34 (igualdade -> igualdade IGUAL relacional .)
+    PONTO_VIRGULA   reduce using rule 34 (igualdade -> igualdade IGUAL relacional .)
+    FECHA_PAR       reduce using rule 34 (igualdade -> igualdade IGUAL relacional .)
+
+
+state 85
+
+    (35) igualdade -> igualdade DIFERENTE relacional .
+
+    IGUAL           reduce using rule 35 (igualdade -> igualdade DIFERENTE relacional .)
+    DIFERENTE       reduce using rule 35 (igualdade -> igualdade DIFERENTE relacional .)
+    E               reduce using rule 35 (igualdade -> igualdade DIFERENTE relacional .)
+    OU              reduce using rule 35 (igualdade -> igualdade DIFERENTE relacional .)
+    PONTO_VIRGULA   reduce using rule 35 (igualdade -> igualdade DIFERENTE relacional .)
+    FECHA_PAR       reduce using rule 35 (igualdade -> igualdade DIFERENTE relacional .)
+
+
+state 86
+
+    (36) relacional -> soma MENOR soma .
+    (40) soma -> soma . MAIS produto
+    (41) soma -> soma . MENOS produto
+
+    IGUAL           reduce using rule 36 (relacional -> soma MENOR soma .)
+    DIFERENTE       reduce using rule 36 (relacional -> soma MENOR soma .)
+    E               reduce using rule 36 (relacional -> soma MENOR soma .)
+    OU              reduce using rule 36 (relacional -> soma MENOR soma .)
+    PONTO_VIRGULA   reduce using rule 36 (relacional -> soma MENOR soma .)
+    FECHA_PAR       reduce using rule 36 (relacional -> soma MENOR soma .)
+    MAIS            shift and go to state 70
+    MENOS           shift and go to state 71
+
+
+state 87
+
+    (37) relacional -> soma MENOR_IGUAL soma .
+    (40) soma -> soma . MAIS produto
+    (41) soma -> soma . MENOS produto
+
+    IGUAL           reduce using rule 37 (relacional -> soma MENOR_IGUAL soma .)
+    DIFERENTE       reduce using rule 37 (relacional -> soma MENOR_IGUAL soma .)
+    E               reduce using rule 37 (relacional -> soma MENOR_IGUAL soma .)
+    OU              reduce using rule 37 (relacional -> soma MENOR_IGUAL soma .)
+    PONTO_VIRGULA   reduce using rule 37 (relacional -> soma MENOR_IGUAL soma .)
+    FECHA_PAR       reduce using rule 37 (relacional -> soma MENOR_IGUAL soma .)
+    MAIS            shift and go to state 70
+    MENOS           shift and go to state 71
+
+
+state 88
+
+    (38) relacional -> soma MAIOR soma .
+    (40) soma -> soma . MAIS produto
+    (41) soma -> soma . MENOS produto
+
+    IGUAL           reduce using rule 38 (relacional -> soma MAIOR soma .)
+    DIFERENTE       reduce using rule 38 (relacional -> soma MAIOR soma .)
+    E               reduce using rule 38 (relacional -> soma MAIOR soma .)
+    OU              reduce using rule 38 (relacional -> soma MAIOR soma .)
+    PONTO_VIRGULA   reduce using rule 38 (relacional -> soma MAIOR soma .)
+    FECHA_PAR       reduce using rule 38 (relacional -> soma MAIOR soma .)
+    MAIS            shift and go to state 70
+    MENOS           shift and go to state 71
+
+
+state 89
+
+    (39) relacional -> soma MAIOR_IGUAL soma .
+    (40) soma -> soma . MAIS produto
+    (41) soma -> soma . MENOS produto
+
+    IGUAL           reduce using rule 39 (relacional -> soma MAIOR_IGUAL soma .)
+    DIFERENTE       reduce using rule 39 (relacional -> soma MAIOR_IGUAL soma .)
+    E               reduce using rule 39 (relacional -> soma MAIOR_IGUAL soma .)
+    OU              reduce using rule 39 (relacional -> soma MAIOR_IGUAL soma .)
+    PONTO_VIRGULA   reduce using rule 39 (relacional -> soma MAIOR_IGUAL soma .)
+    FECHA_PAR       reduce using rule 39 (relacional -> soma MAIOR_IGUAL soma .)
+    MAIS            shift and go to state 70
+    MENOS           shift and go to state 71
+
+
+state 90
+
+    (40) soma -> soma MAIS produto .
+    (42) produto -> produto . VEZES unario
+    (43) produto -> produto . DIVIDE unario
+    (44) produto -> produto . MOD unario
+
+    MENOR           reduce using rule 40 (soma -> soma MAIS produto .)
+    MENOR_IGUAL     reduce using rule 40 (soma -> soma MAIS produto .)
+    MAIOR           reduce using rule 40 (soma -> soma MAIS produto .)
+    MAIOR_IGUAL     reduce using rule 40 (soma -> soma MAIS produto .)
+    MAIS            reduce using rule 40 (soma -> soma MAIS produto .)
+    MENOS           reduce using rule 40 (soma -> soma MAIS produto .)
+    IGUAL           reduce using rule 40 (soma -> soma MAIS produto .)
+    DIFERENTE       reduce using rule 40 (soma -> soma MAIS produto .)
+    E               reduce using rule 40 (soma -> soma MAIS produto .)
+    OU              reduce using rule 40 (soma -> soma MAIS produto .)
+    PONTO_VIRGULA   reduce using rule 40 (soma -> soma MAIS produto .)
+    FECHA_PAR       reduce using rule 40 (soma -> soma MAIS produto .)
+    VEZES           shift and go to state 72
+    DIVIDE          shift and go to state 73
+    MOD             shift and go to state 74
+
+
+state 91
+
+    (41) soma -> soma MENOS produto .
+    (42) produto -> produto . VEZES unario
+    (43) produto -> produto . DIVIDE unario
+    (44) produto -> produto . MOD unario
+
+    MENOR           reduce using rule 41 (soma -> soma MENOS produto .)
+    MENOR_IGUAL     reduce using rule 41 (soma -> soma MENOS produto .)
+    MAIOR           reduce using rule 41 (soma -> soma MENOS produto .)
+    MAIOR_IGUAL     reduce using rule 41 (soma -> soma MENOS produto .)
+    MAIS            reduce using rule 41 (soma -> soma MENOS produto .)
+    MENOS           reduce using rule 41 (soma -> soma MENOS produto .)
+    IGUAL           reduce using rule 41 (soma -> soma MENOS produto .)
+    DIFERENTE       reduce using rule 41 (soma -> soma MENOS produto .)
+    E               reduce using rule 41 (soma -> soma MENOS produto .)
+    OU              reduce using rule 41 (soma -> soma MENOS produto .)
+    PONTO_VIRGULA   reduce using rule 41 (soma -> soma MENOS produto .)
+    FECHA_PAR       reduce using rule 41 (soma -> soma MENOS produto .)
+    VEZES           shift and go to state 72
+    DIVIDE          shift and go to state 73
+    MOD             shift and go to state 74
+
+
+state 92
+
+    (42) produto -> produto VEZES unario .
+
+    VEZES           reduce using rule 42 (produto -> produto VEZES unario .)
+    DIVIDE          reduce using rule 42 (produto -> produto VEZES unario .)
+    MOD             reduce using rule 42 (produto -> produto VEZES unario .)
+    MENOR           reduce using rule 42 (produto -> produto VEZES unario .)
+    MENOR_IGUAL     reduce using rule 42 (produto -> produto VEZES unario .)
+    MAIOR           reduce using rule 42 (produto -> produto VEZES unario .)
+    MAIOR_IGUAL     reduce using rule 42 (produto -> produto VEZES unario .)
+    MAIS            reduce using rule 42 (produto -> produto VEZES unario .)
+    MENOS           reduce using rule 42 (produto -> produto VEZES unario .)
+    IGUAL           reduce using rule 42 (produto -> produto VEZES unario .)
+    DIFERENTE       reduce using rule 42 (produto -> produto VEZES unario .)
+    E               reduce using rule 42 (produto -> produto VEZES unario .)
+    OU              reduce using rule 42 (produto -> produto VEZES unario .)
+    PONTO_VIRGULA   reduce using rule 42 (produto -> produto VEZES unario .)
+    FECHA_PAR       reduce using rule 42 (produto -> produto VEZES unario .)
+
+
+state 93
+
+    (43) produto -> produto DIVIDE unario .
+
+    VEZES           reduce using rule 43 (produto -> produto DIVIDE unario .)
+    DIVIDE          reduce using rule 43 (produto -> produto DIVIDE unario .)
+    MOD             reduce using rule 43 (produto -> produto DIVIDE unario .)
+    MENOR           reduce using rule 43 (produto -> produto DIVIDE unario .)
+    MENOR_IGUAL     reduce using rule 43 (produto -> produto DIVIDE unario .)
+    MAIOR           reduce using rule 43 (produto -> produto DIVIDE unario .)
+    MAIOR_IGUAL     reduce using rule 43 (produto -> produto DIVIDE unario .)
+    MAIS            reduce using rule 43 (produto -> produto DIVIDE unario .)
+    MENOS           reduce using rule 43 (produto -> produto DIVIDE unario .)
+    IGUAL           reduce using rule 43 (produto -> produto DIVIDE unario .)
+    DIFERENTE       reduce using rule 43 (produto -> produto DIVIDE unario .)
+    E               reduce using rule 43 (produto -> produto DIVIDE unario .)
+    OU              reduce using rule 43 (produto -> produto DIVIDE unario .)
+    PONTO_VIRGULA   reduce using rule 43 (produto -> produto DIVIDE unario .)
+    FECHA_PAR       reduce using rule 43 (produto -> produto DIVIDE unario .)
+
+
+state 94
+
+    (44) produto -> produto MOD unario .
+
+    VEZES           reduce using rule 44 (produto -> produto MOD unario .)
+    DIVIDE          reduce using rule 44 (produto -> produto MOD unario .)
+    MOD             reduce using rule 44 (produto -> produto MOD unario .)
+    MENOR           reduce using rule 44 (produto -> produto MOD unario .)
+    MENOR_IGUAL     reduce using rule 44 (produto -> produto MOD unario .)
+    MAIOR           reduce using rule 44 (produto -> produto MOD unario .)
+    MAIOR_IGUAL     reduce using rule 44 (produto -> produto MOD unario .)
+    MAIS            reduce using rule 44 (produto -> produto MOD unario .)
+    MENOS           reduce using rule 44 (produto -> produto MOD unario .)
+    IGUAL           reduce using rule 44 (produto -> produto MOD unario .)
+    DIFERENTE       reduce using rule 44 (produto -> produto MOD unario .)
+    E               reduce using rule 44 (produto -> produto MOD unario .)
+    OU              reduce using rule 44 (produto -> produto MOD unario .)
+    PONTO_VIRGULA   reduce using rule 44 (produto -> produto MOD unario .)
+    FECHA_PAR       reduce using rule 44 (produto -> produto MOD unario .)
+
+
+state 95
+
+    (60) primario -> ABRE_PAR expr FECHA_PAR .
+
+    VEZES           reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    DIVIDE          reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    MOD             reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    MENOR           reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    MENOR_IGUAL     reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    MAIOR           reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    MAIOR_IGUAL     reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    MAIS            reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    MENOS           reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    IGUAL           reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    DIFERENTE       reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    E               reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    OU              reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    PONTO_VIRGULA   reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+    FECHA_PAR       reduce using rule 60 (primario -> ABRE_PAR expr FECHA_PAR .)
+
+
+state 96
+
+    (21) se -> IF ABRE_PAR expr FECHA_PAR bloco .
+    (22) se -> IF ABRE_PAR expr FECHA_PAR bloco . ELSE bloco
+    (23) se -> IF ABRE_PAR expr FECHA_PAR bloco . ELSE se
+
+    error           reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    ID              reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    PRINT           reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    IF              reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    WHILE           reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    FOR             reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    ABRE_CHAVE      reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    INT             reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    FLOAT           reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    BOOL            reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    STRING          reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    $end            reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    FECHA_CHAVE     reduce using rule 21 (se -> IF ABRE_PAR expr FECHA_PAR bloco .)
+    ELSE            shift and go to state 99
+
+
+state 97
+
+    (24) enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .
+
+    error           reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    ID              reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    PRINT           reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    IF              reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    WHILE           reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    FOR             reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    ABRE_CHAVE      reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    INT             reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    FLOAT           reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    BOOL            reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    STRING          reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    $end            reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+    FECHA_CHAVE     reduce using rule 24 (enquanto -> WHILE ABRE_PAR expr FECHA_PAR bloco .)
+
+
+state 98
+
+    (25) para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr . PONTO_VIRGULA para_passo FECHA_PAR bloco
+    (32) expr -> expr . OU expr_e
+
+    PONTO_VIRGULA   shift and go to state 100
+    OU              shift and go to state 62
+
+
+state 99
+
+    (22) se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE . bloco
+    (23) se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE . se
+    (31) bloco -> . ABRE_CHAVE lista_cmds FECHA_CHAVE
+    (21) se -> . IF ABRE_PAR expr FECHA_PAR bloco
+    (22) se -> . IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco
+    (23) se -> . IF ABRE_PAR expr FECHA_PAR bloco ELSE se
+
+    ABRE_CHAVE      shift and go to state 19
+    IF              shift and go to state 16
+
+    bloco                          shift and go to state 101
+    se                             shift and go to state 102
+
+state 100
+
+    (25) para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA . para_passo FECHA_PAR bloco
+    (28) para_passo -> . atribuicao
+    (30) para_passo -> . vazio
+    (19) atribuicao -> . ID ATRIB expr
+    (4) vazio -> .
+
+    ID              shift and go to state 14
+    FECHA_PAR       reduce using rule 4 (vazio -> .)
+
+    para_passo                     shift and go to state 103
+    atribuicao                     shift and go to state 104
+    vazio                          shift and go to state 105
+
+state 101
+
+    (22) se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .
+
+    error           reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    ID              reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    PRINT           reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    IF              reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    WHILE           reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    FOR             reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    ABRE_CHAVE      reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    INT             reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    FLOAT           reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    BOOL            reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    STRING          reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    $end            reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+    FECHA_CHAVE     reduce using rule 22 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE bloco .)
+
+
+state 102
+
+    (23) se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .
+
+    error           reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    ID              reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    PRINT           reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    IF              reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    WHILE           reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    FOR             reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    ABRE_CHAVE      reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    INT             reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    FLOAT           reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    BOOL            reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    STRING          reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    $end            reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+    FECHA_CHAVE     reduce using rule 23 (se -> IF ABRE_PAR expr FECHA_PAR bloco ELSE se .)
+
+
+state 103
+
+    (25) para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo . FECHA_PAR bloco
+
+    FECHA_PAR       shift and go to state 106
+
+
+state 104
+
+    (28) para_passo -> atribuicao .
+
+    FECHA_PAR       reduce using rule 28 (para_passo -> atribuicao .)
+
+
+state 105
+
+    (30) para_passo -> vazio .
+
+    FECHA_PAR       reduce using rule 30 (para_passo -> vazio .)
+
+
+state 106
+
+    (25) para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR . bloco
+    (31) bloco -> . ABRE_CHAVE lista_cmds FECHA_CHAVE
+
+    ABRE_CHAVE      shift and go to state 19
+
+    bloco                          shift and go to state 107
+
+state 107
+
+    (25) para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .
+
+    error           reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    ID              reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    PRINT           reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    IF              reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    WHILE           reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    FOR             reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    ABRE_CHAVE      reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    INT             reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    FLOAT           reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    BOOL            reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    STRING          reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    $end            reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+    FECHA_CHAVE     reduce using rule 25 (para -> FOR ABRE_PAR para_inicio PONTO_VIRGULA expr PONTO_VIRGULA para_passo FECHA_PAR bloco .)
+

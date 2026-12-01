@@ -1,0 +1,157 @@
+
+CÓDIGO-FONTE — valido_completo.mini
+═══════════════════════════════════
+    1 │ // MiniLang — soma dos quadrados, maior valor e contagem de pares
+    2 │ int n = 5;
+    3 │ int soma = 0;
+    4 │ float media;
+    5 │ int maior = 0;
+    6 │ int pares = 0;
+    7 │ bool achou = false;
+    8 │ string msg = "resultado: ";
+    9 │ 
+   10 │ for (int i = 1; i <= n; i = i + 1) {
+   11 │     int quadrado = i * i;
+   12 │     soma = soma + quadrado;
+   13 │     if (quadrado > maior) {
+   14 │         maior = quadrado;
+   15 │     }
+   16 │     if (i % 2 == 0) {
+   17 │         pares = pares + 1;
+   18 │     } else if (i == 3) {
+   19 │         achou = true;
+   20 │     } else {
+   21 │         print("impar");
+   22 │     }
+   23 │ }
+   24 │ 
+   25 │ media = soma / n;          // int atribuído a float: permitido
+   26 │ while (media > 10.0 && !achou) {
+   27 │     media = media - 1.5;
+   28 │ }
+   29 │ print(msg + "ok");
+   30 │ print(media);
+   31 │ print(maior);
+   32 │ print(pares);
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  159 token(s) reconhecido(s); 0 erro(s) léxico(s).
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  Programa reconhecido. Árvore sintática (87 nós):
+
+  Programa  [1:1]
+  ├── Declaracao int n  [2:5]
+  │   └── Literal 5 : int  [2:9]
+  ├── Declaracao int soma  [3:5]
+  │   └── Literal 0 : int  [3:12]
+  ├── Declaracao float media  [4:7]
+  ├── Declaracao int maior  [5:5]
+  │   └── Literal 0 : int  [5:13]
+  ├── Declaracao int pares  [6:5]
+  │   └── Literal 0 : int  [6:13]
+  ├── Declaracao bool achou  [7:6]
+  │   └── Literal false : bool  [7:14]
+  ├── Declaracao string msg  [8:8]
+  │   └── Literal "resultado: " : string  [8:14]
+  ├── Para  [10:1]
+  │   ├── Declaracao int i  [10:10]
+  │   │   └── Literal 1 : int  [10:14]
+  │   ├── BinOp <= : bool  [10:19]
+  │   │   ├── Var i : int  [10:17]
+  │   │   └── Var n : int  [10:22]
+  │   ├── Atribuicao i  [10:25]
+  │   │   └── BinOp + : int  [10:31]
+  │   │       ├── Var i : int  [10:29]
+  │   │       └── Literal 1 : int  [10:33]
+  │   └── Bloco  [10:36]
+  │       ├── Declaracao int quadrado  [11:9]
+  │       │   └── BinOp * : int  [11:22]
+  │       │       ├── Var i : int  [11:20]
+  │       │       └── Var i : int  [11:24]
+  │       ├── Atribuicao soma  [12:5]
+  │       │   └── BinOp + : int  [12:17]
+  │       │       ├── Var soma : int  [12:12]
+  │       │       └── Var quadrado : int  [12:19]
+  │       ├── Se  [13:5]
+  │       │   ├── BinOp > : bool  [13:18]
+  │       │   │   ├── Var quadrado : int  [13:9]
+  │       │   │   └── Var maior : int  [13:20]
+  │       │   └── Bloco  [13:27]
+  │       │       └── Atribuicao maior  [14:9]
+  │       │           └── Var quadrado : int  [14:17]
+  │       └── Se  [16:5]
+  │           ├── BinOp == : bool  [16:15]
+  │           │   ├── BinOp % : int  [16:11]
+  │           │   │   ├── Var i : int  [16:9]
+  │           │   │   └── Literal 2 : int  [16:13]
+  │           │   └── Literal 0 : int  [16:18]
+  │           ├── Bloco  [16:21]
+  │           │   └── Atribuicao pares  [17:9]
+  │           │       └── BinOp + : int  [17:23]
+  │           │           ├── Var pares : int  [17:17]
+  │           │           └── Literal 1 : int  [17:25]
+  │           └── Se  [18:12]
+  │               ├── BinOp == : bool  [18:18]
+  │               │   ├── Var i : int  [18:16]
+  │               │   └── Literal 3 : int  [18:21]
+  │               ├── Bloco  [18:24]
+  │               │   └── Atribuicao achou  [19:9]
+  │               │       └── Literal true : bool  [19:17]
+  │               └── Bloco  [20:12]
+  │                   └── Escreva  [21:9]
+  │                       └── Literal "impar" : string  [21:15]
+  ├── Atribuicao media  [25:1]
+  │   └── BinOp / : int  [25:14]
+  │       ├── Var soma : int  [25:9]
+  │       └── Var n : int  [25:16]
+  ├── Enquanto  [26:1]
+  │   ├── BinOp && : bool  [26:21]
+  │   │   ├── BinOp > : bool  [26:14]
+  │   │   │   ├── Var media : float  [26:8]
+  │   │   │   └── Literal 10.0 : float  [26:16]
+  │   │   └── UnOp ! : bool  [26:24]
+  │   │       └── Var achou : bool  [26:25]
+  │   └── Bloco  [26:32]
+  │       └── Atribuicao media  [27:5]
+  │           └── BinOp - : float  [27:19]
+  │               ├── Var media : float  [27:13]
+  │               └── Literal 1.5 : float  [27:21]
+  ├── Escreva  [29:1]
+  │   └── BinOp + : string  [29:11]
+  │       ├── Var msg : string  [29:7]
+  │       └── Literal "ok" : string  [29:13]
+  ├── Escreva  [30:1]
+  │   └── Var media : float  [30:7]
+  ├── Escreva  [31:1]
+  │   └── Var maior : int  [31:7]
+  └── Escreva  [32:1]
+      └── Var pares : int  [32:7]
+
+  Árvore exportada para imagens/arvore_valido_completo.dot (use: dot -Tpng imagens/arvore_valido_completo.dot -o arvore.png)
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Tabela de símbolos:
+  ┌──────────┬────────┬────────────────────────────┬───────┬──────────────┬──────────────┬──────┬─────────────┐
+  │ Nome     │ Tipo   │ Escopo                     │ Nível │ Declarada em │ Inicializada │ Usos │ Atribuições │
+  ├──────────┼────────┼────────────────────────────┼───────┼──────────────┼──────────────┼──────┼─────────────┤
+  │ n        │ int    │ global                     │ 0     │ 2:5          │ sim          │ 2    │ 1           │
+  │ soma     │ int    │ global                     │ 0     │ 3:5          │ sim          │ 2    │ 2           │
+  │ media    │ float  │ global                     │ 0     │ 4:7          │ sim          │ 3    │ 2           │
+  │ maior    │ int    │ global                     │ 0     │ 5:5          │ sim          │ 2    │ 2           │
+  │ pares    │ int    │ global                     │ 0     │ 6:5          │ sim          │ 2    │ 2           │
+  │ achou    │ bool   │ global                     │ 0     │ 7:6          │ sim          │ 1    │ 2           │
+  │ msg      │ string │ global                     │ 0     │ 8:8          │ sim          │ 1    │ 1           │
+  │ i        │ int    │ #1 for (linha 10)          │ 1     │ 10:10        │ sim          │ 6    │ 2           │
+  │ quadrado │ int    │ #2 corpo do for (linha 10) │ 2     │ 11:9         │ sim          │ 3    │ 1           │
+  └──────────┴────────┴────────────────────────────┴───────┴──────────────┴──────────────┴──────┴─────────────┘
+  Nenhum erro semântico.
+
+RESULTADO
+═════════
+  Erros léxicos: 0 │ sintáticos: 0 │ semânticos: 0 │ avisos: 0
+  ✓ PROGRAMA ACEITO
+

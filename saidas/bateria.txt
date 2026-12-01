@@ -1,0 +1,15 @@
+
+BATERIA DE EXEMPLOS
+═══════════════════
+  ┌──────────────────────┬─────────┬────────────┬────────────┬────────┬───────────┬───────────┐
+  │ Arquivo              │ Léxicos │ Sintáticos │ Semânticos │ Avisos │ Resultado │ Esperado? │
+  ├──────────────────────┼─────────┼────────────┼────────────┼────────┼───────────┼───────────┤
+  │ erro_lexico.mini     │ 3       │ 3          │ —          │ —      │ REJEITADO │ ✓         │
+  │ erro_semantico.mini  │ 0       │ 0          │ 8          │ 3      │ REJEITADO │ ✓         │
+  │ erro_sintatico.mini  │ 0       │ 3          │ —          │ —      │ REJEITADO │ ✓         │
+  │ valido_basico.mini   │ 0       │ 0          │ 0          │ 0      │ ACEITO    │ ✓         │
+  │ valido_completo.mini │ 0       │ 0          │ 0          │ 0      │ ACEITO    │ ✓         │
+  │ valido_escopos.mini  │ 0       │ 0          │ 0          │ 1      │ ACEITO    │ ✓         │
+  └──────────────────────┴─────────┴────────────┴────────────┴────────┴───────────┴───────────┘
+  6/6 arquivos com o resultado esperado (arquivos 'valido_*' devem ser aceitos; 'erro_*' rejeitados).
+

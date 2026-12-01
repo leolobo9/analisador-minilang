@@ -1,0 +1,96 @@
+
+CÓDIGO-FONTE — valido_escopos.mini
+══════════════════════════════════
+    1 │ // Escopos aninhados e ocultação de nomes (shadowing)
+    2 │ int x = 1;
+    3 │ float total = 0.0;
+    4 │ {
+    5 │     int y = x + 1;
+    6 │     {
+    7 │         int x = 10;          // oculta o x global (aviso A3)
+    8 │         total = total + x + y;
+    9 │     }
+   10 │     total = total + x;       // aqui x volta a ser o global
+   11 │ }
+   12 │ if (total > 5.0) {
+   13 │     string faixa = "alto";
+   14 │     print(faixa);
+   15 │ } else {
+   16 │     string faixa = "baixo";  // mesmo nome em outro escopo: permitido
+   17 │     print(faixa);
+   18 │ }
+   19 │ print(total);
+
+ETAPA 1 — ANÁLISE LÉXICA (gerada pelo ply.lex)
+══════════════════════════════════════════════
+  76 token(s) reconhecido(s); 0 erro(s) léxico(s).
+
+ETAPA 2 — ANÁLISE SINTÁTICA (parser LALR(1) gerado pelo ply.yacc)
+═════════════════════════════════════════════════════════════════
+  Programa reconhecido. Árvore sintática (39 nós):
+
+  Programa  [1:1]
+  ├── Declaracao int x  [2:5]
+  │   └── Literal 1 : int  [2:9]
+  ├── Declaracao float total  [3:7]
+  │   └── Literal 0.0 : float  [3:15]
+  ├── Bloco  [4:1]
+  │   ├── Declaracao int y  [5:9]
+  │   │   └── BinOp + : int  [5:15]
+  │   │       ├── Var x : int  [5:13]
+  │   │       └── Literal 1 : int  [5:17]
+  │   ├── Bloco  [6:5]
+  │   │   ├── Declaracao int x  [7:13]
+  │   │   │   └── Literal 10 : int  [7:17]
+  │   │   └── Atribuicao total  [8:9]
+  │   │       └── BinOp + : float  [8:27]
+  │   │           ├── BinOp + : float  [8:23]
+  │   │           │   ├── Var total : float  [8:17]
+  │   │           │   └── Var x : int  [8:25]
+  │   │           └── Var y : int  [8:29]
+  │   └── Atribuicao total  [10:5]
+  │       └── BinOp + : float  [10:19]
+  │           ├── Var total : float  [10:13]
+  │           └── Var x : int  [10:21]
+  ├── Se  [12:1]
+  │   ├── BinOp > : bool  [12:11]
+  │   │   ├── Var total : float  [12:5]
+  │   │   └── Literal 5.0 : float  [12:13]
+  │   ├── Bloco  [12:18]
+  │   │   ├── Declaracao string faixa  [13:12]
+  │   │   │   └── Literal "alto" : string  [13:20]
+  │   │   └── Escreva  [14:5]
+  │   │       └── Var faixa : string  [14:11]
+  │   └── Bloco  [15:8]
+  │       ├── Declaracao string faixa  [16:12]
+  │       │   └── Literal "baixo" : string  [16:20]
+  │       └── Escreva  [17:5]
+  │           └── Var faixa : string  [17:11]
+  └── Escreva  [19:1]
+      └── Var total : float  [19:7]
+
+  Árvore exportada para imagens/arvore_valido_escopos.dot (use: dot -Tpng imagens/arvore_valido_escopos.dot -o arvore.png)
+
+ETAPA 3 — ANÁLISE SEMÂNTICA
+═══════════════════════════
+  Tabela de símbolos:
+  ┌───────┬────────┬────────────────────┬───────┬──────────────┬──────────────┬──────┬─────────────┐
+  │ Nome  │ Tipo   │ Escopo             │ Nível │ Declarada em │ Inicializada │ Usos │ Atribuições │
+  ├───────┼────────┼────────────────────┼───────┼──────────────┼──────────────┼──────┼─────────────┤
+  │ x     │ int    │ global             │ 0     │ 2:5          │ sim          │ 2    │ 1           │
+  │ total │ float  │ global             │ 0     │ 3:7          │ sim          │ 4    │ 3           │
+  │ y     │ int    │ #1 bloco (linha 4) │ 1     │ 5:9          │ sim          │ 1    │ 1           │
+  │ x     │ int    │ #2 bloco (linha 6) │ 2     │ 7:13         │ sim          │ 1    │ 1           │
+  │ faixa │ string │ #3 if (linha 12)   │ 1     │ 13:12        │ sim          │ 1    │ 1           │
+  │ faixa │ string │ #4 else (linha 15) │ 1     │ 16:12        │ sim          │ 1    │ 1           │
+  └───────┴────────┴────────────────────┴───────┴──────────────┴──────────────┴──────┴─────────────┘
+
+  [aviso] linha 7, coluna 13: [A3] 'x' oculta a variável de mesmo nome declarada na linha 2 (escopo global)
+     7 │         int x = 10;          // oculta o x global (aviso A3)
+                     ~
+
+RESULTADO
+═════════
+  Erros léxicos: 0 │ sintáticos: 0 │ semânticos: 0 │ avisos: 1
+  ✓ PROGRAMA ACEITO (com avisos)
+
